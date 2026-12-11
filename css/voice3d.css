@@ -1,0 +1,10 @@
+/* Meridian Voice AI: placement of the 3D voice orb in this page's hero (loaded after mf3d.css).
+   Changes nothing until js/voice3d.js switches on html.mf3d-on. */
+.mf3d-on .hero > .mf3d--voice { top: clamp(12px, 2vw, 24px); width: min(40%, 440px); }
+@media (min-width: 900px) {
+  .mf3d-on .hero:has(> .mf3d--voice) { min-height: clamp(460px, 62vh, 580px); }
+  .mf3d-on .hero:has(> .mf3d--voice) > .hero__copy { max-width: min(40rem, 58%); }
+}
+@media (max-width: 899px) {
+  .mf3d-on .hero > .mf3d--voice { top: auto; width: auto; height: clamp(240px, 62vw, 340px); }
+}

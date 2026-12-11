@@ -12,6 +12,8 @@
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="../css/mf3d.css" />
+    <link rel="stylesheet" href="../css/voice3d.css" />
     <style>
       .x-lang { justify-self: end; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--fill-tertiary); }
       .x-lang button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer; }
@@ -69,6 +71,9 @@
       <main class="main">
         <section class="hero">
           <img class="hero__img" src="image-dab625b4.png" alt="A reception desk with a glowing voice waveform and a headset" data-i18n-alt="h_alt" />
+          <div class="mf3d mf3d--voice" id="mf3d">
+            <span class="mf3d__hint" aria-hidden="true" data-i18n="v3d_hint">Drag to rotate</span>
+          </div>
           <div class="hero__copy">
             <p class="hero__eyebrow" data-i18n="h_eye">By Meridian Frame</p>
             <h1 data-i18n="h_title">Meridian Voice AI</h1>
@@ -461,7 +466,7 @@
         kn: {
           title: "Meridian Voice AI — Meridian Frame ನ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳು", nav_top: "ಮೇಲೆ",
           nav_sample: "ಮಾದರಿ ಕರೆಗಳು", nav_agents: "ಏಜೆಂಟ್‌ಗಳು", nav_voices: "ಧ್ವನಿಗಳು", nav_industries: "ಉದ್ಯಮಗಳು", nav_how: "ಹೇಗೆ", nav_plans: "ಬೆಲೆ", nav_pay: "ಪಾವತಿ", nav_why: "ಏಕೆ ನಾವು", nav_faq: "ಪ್ರಶ್ನೆಗಳು", nav_demo: "ಡೆಮೊ", nav_policies: "ನೀತಿಗಳು",
-          h_alt: "ಹೊಳೆಯುವ ಧ್ವನಿ ತರಂಗ ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಇರುವ ಸ್ವಾಗತ ಮೇಜು", h_eye: "Meridian Frame ಅವರಿಂದ", h_title: "Meridian Voice AI",
+          h_alt: "ಹೊಳೆಯುವ ಧ್ವನಿ ತರಂಗ ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಇರುವ ಸ್ವಾಗತ ಮೇಜು", h_eye: "Meridian Frame ಅವರಿಂದ", v3d_hint: "ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ", v3d_aria: "ಧ್ವನಿ ತರಂಗದ ಉಂಗುರಗಳು ಮತ್ತು ಈ ಪುಟದ ಮೂರು ಭಾಷೆಗಳು ಸುತ್ತಲಿರುವ ಹೊಳೆಯುವ ಚಿನ್ನದ ಧ್ವನಿ ಗೋಳ. ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ.", h_title: "Meridian Voice AI",
           h_sub: "ಮಾರಾಟ ಮಾಡುವ, ಬುಕ್ ಮಾಡುವ ಮತ್ತು ದಿನದ 24 ಗಂಟೆ ಕರೆಗಳಿಗೆ ಉತ್ತರಿಸುವ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳು — ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇತರ ಭಾಷೆಗಳಲ್ಲಿ ಪುರುಷ ಮತ್ತು ಮಹಿಳಾ ಧ್ವನಿಗಳು.",
           b_live: "ಲೈವ್ ಡೆಮೊ ಬುಕ್ ಮಾಡಿ", b_pay: "ಪಾವತಿಸಿ ಆರಂಭಿಸಿ",
           s0_eye: "ಮಾದರಿ ಕರೆಯನ್ನು ಕೇಳಿ", s0_h: "ಆರಂಭದಿಂದ ಕೊನೆಯವರೆಗೆ ಎರಡು ಕರೆಗಳು: ಒಂದು ಮಾರಾಟ ಮಾಡುತ್ತದೆ, ಇನ್ನೊಂದು ಉತ್ತರಿಸುತ್ತದೆ.", s0_sub: "ಮಾದರಿ ಡೆಮೊ — ಲೈವ್ ಡೆಮೊದಲ್ಲಿ ನಮ್ಮ ನಿಜವಾದ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
@@ -523,7 +528,7 @@
         hi: {
           title: "Meridian Voice AI — Meridian Frame के AI वॉइस एजेंट", nav_top: "ऊपर",
           nav_sample: "सैंपल कॉल", nav_agents: "एजेंट", nav_voices: "आवाज़ें", nav_industries: "उद्योग", nav_how: "कैसे", nav_plans: "कीमत", nav_pay: "भुगतान", nav_why: "हम क्यों", nav_faq: "सवाल", nav_demo: "डेमो", nav_policies: "नीतियाँ",
-          h_alt: "चमकती आवाज़ की तरंग और हेडसेट वाली रिसेप्शन डेस्क", h_eye: "Meridian Frame द्वारा", h_title: "Meridian Voice AI",
+          h_alt: "चमकती आवाज़ की तरंग और हेडसेट वाली रिसेप्शन डेस्क", h_eye: "Meridian Frame द्वारा", v3d_hint: "घुमाने के लिए खींचें", v3d_aria: "ध्वनि तरंगों के छल्लों और इस पेज की तीन भाषाओं से घिरा एक चमकता सुनहरा वॉइस ऑर्ब। घुमाने के लिए खींचें या तीर वाली कुंजियों का इस्तेमाल करें।", h_title: "Meridian Voice AI",
           h_sub: "AI वॉइस एजेंट जो बेचते हैं, बुकिंग करते हैं और 24/7 कॉल का जवाब देते हैं — अंग्रेज़ी, कन्नड़, हिंदी और अन्य भाषाओं में पुरुष और महिला आवाज़ें।",
           b_live: "लाइव डेमो बुक करें", b_pay: "भुगतान करें और शुरू करें",
           s0_eye: "सैंपल कॉल सुनें", s0_h: "शुरू से आख़िर तक दो कॉल: एक बेचती है, एक जवाब देती है।", s0_sub: "सैंपल डेमो — लाइव डेमो में हमारे असली AI वॉइस एजेंट इस्तेमाल होते हैं।",
@@ -783,5 +788,15 @@
         });
       })();
     </script>
+    <script src="../js/depth.js" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/voice3d.js"></script>
   </body>
 </html>
