@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Frame · Grow across borders. Tell it on screen.</title>
+    <meta name="description" content="One partner for international business consulting, digital advertising and AI agents: films, ad clips, social media and AI that works for your business. Meridian Frame, Bengaluru, India." />
+    <meta name="theme-color" content="#161f39" />
+    <link rel="icon" type="image/png" href="mark_gold.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark-cards.css" />
+    <link rel="stylesheet" href="css/mf3d.css" />
+    <style>
+      .x-form { display: grid; gap: 14px; align-content: start; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-form h3 { font: var(--type-heading); }
+      .x-field { display: grid; gap: 6px; font: var(--type-label); color: var(--text-primary); }
+      .x-field small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-field input, .x-field select, .x-field textarea {
+        width: 100%; min-height: var(--tap); padding: 10px 12px; border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body);
+      }
+      .x-field textarea { resize: vertical; }
+      .x-field :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+      .x-form .btn { justify-self: start; min-height: var(--tap); padding-inline: 16px; cursor: pointer; }
+      .x-stack { display: grid; gap: 16px; align-content: start; }
+      @media (max-width: 599px) { .x-form { padding: 18px; } }
+      .x-form .btn[disabled] { opacity: 0.6; cursor: progress; }
+      .x-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; display: none; }
+      .x-form__status { margin: 0; font: var(--type-small); color: var(--text-secondary); }
+      .x-form__status:empty { display: none; }
+      .x-samples.photo-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .x-samples .photo-card__photos { aspect-ratio: 16 / 10; }
+      .x-samples .photo-card__photos img { object-fit: cover; }
+      @media (max-width: 1023px) { .x-samples.photo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 639px) { .x-samples.photo-cards { grid-template-columns: minmax(0, 1fr); } }
+      .x-subhead { font: var(--type-heading); color: var(--text-primary); margin-top: 16px; }
+      .x-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 639px) { .x-reels { grid-template-columns: minmax(0, 1fr); } }
+      .x-reel { display: grid; gap: 12px; align-content: start; padding: 12px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-reel__frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-m); overflow: hidden; background: var(--fill-primary); }
+      .x-reel__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-reel__frame--wide { aspect-ratio: 16 / 9; }
+      .x-ads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 639px) { .x-ads { grid-template-columns: minmax(0, 1fr); } }
+      .x-feature { display: grid; gap: 12px; margin: 0; padding: 12px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-feature video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-m); background: var(--fill-primary); object-fit: cover; }
+      .x-feature figcaption { font: var(--type-label); color: var(--text-primary); padding: 0 4px 4px; }
+      .x-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 1023px) { .x-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 639px) { .x-gallery { grid-template-columns: minmax(0, 1fr); } }
+      .x-shot { display: grid; gap: 10px; align-content: start; width: 100%; padding: 12px; border: 0; border-radius: var(--r-l); background: var(--fill-tertiary); color: var(--text-primary); text-align: left; cursor: zoom-in; font: var(--type-label); }
+      .x-shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-m); }
+      .x-shot span { padding: 0 4px 4px; }
+      .x-shot:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      .x-lightbox { max-width: min(92vw, 1200px); max-height: 92vh; padding: 12px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-l); background: var(--fill-primary-on); color: var(--text-primary); box-shadow: var(--hark-shadow); }
+      .x-lightbox::backdrop { background: rgba(0, 0, 0, 0.7); }
+      .x-lightbox img { display: block; max-width: 100%; max-height: calc(92vh - 110px); margin: 0 auto; border-radius: var(--r-m); object-fit: contain; }
+      .x-lightbox__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 0; font: var(--type-label); }
+      .x-lightbox__foot .btn { min-height: var(--tap); cursor: pointer; flex: none; }
+      .x-reel__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 4px; }
+      .x-reel__foot h3 { font: var(--type-label); color: var(--text-primary); }
+      .x-reel__foot p { font: var(--type-caption); color: var(--text-secondary); }
+      .x-reel__foot .btn { min-height: var(--tap); cursor: pointer; flex: none; }
+      .x-lang, .x-call__ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-lang { margin-top: 8px; }
+      .x-tog { min-height: var(--tap); padding: 0 16px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      .x-tog[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-tog:disabled { opacity: 0.4; cursor: default; }
+      .x-tog:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      .x-calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 767px) { .x-calls { grid-template-columns: minmax(0, 1fr); } }
+      .x-call { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-call__head h3 { font: var(--type-heading); color: var(--text-primary); }
+      .x-call__head p { font: var(--type-caption); color: var(--text-secondary); margin-top: 4px; }
+      .x-call__status { font: var(--type-caption); color: var(--text-secondary); min-height: 1em; }
+      .x-call__lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .x-call__lines li { padding: 8px 12px; border: 1px solid transparent; border-radius: var(--r-s); font: var(--type-body); color: var(--text-primary); transition: background var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+      .x-call__lines li.is-speaking { background: var(--fill-primary-on); border-color: var(--stroke-primary); }
+      .x-call__who { display: block; font: var(--type-caption); color: var(--text-secondary); margin-bottom: 2px; }
+      @media (max-width: 599px) { .x-call { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="hero.jpg" alt="A cinema camera on a rooftop overlooking a city at dusk" />
+          <div class="mf3d" id="mf3d">
+            <span class="mf3d__hint" aria-hidden="true">Drag to turn 360°</span>
+          </div>
+          <div class="hero__copy">
+            <p class="hero__eyebrow">Meridian Frame · Bengaluru, India</p>
+            <h1>Grow across borders. Tell it on screen.</h1>
+            <p class="hero__sub">One partner for international business consulting, digital advertising and AI agents: films, ad clips, social media and AI that works for your business.</p>
+            <p class="hero__meta">For founders, brands and SMEs · Clients worldwide</p>
+          </div>
+          <aside class="callout" aria-label="Next step">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> Next step</p>
+            <p class="callout__lead"><strong>Book a free consultation.</strong> Tell us about your business and where you want to grow.</p>
+            <div class="links">
+              <a class="btn" href="#contact">Book a free consultation</a>
+              <a class="btn" href="#services">See our services</a>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section" id="what" data-nav="What we do">
+          <div class="head">
+            <p class="head__eyebrow">What we do</p>
+            <h2>We help you expand overseas, and tell your story on screen.</h2>
+          </div>
+          <div class="photo-cards">
+            <article class="photo-card" id="consultancy">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="consulting.jpg" alt="Overseas business consultancy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Overseas Business Consultancy</h3></div>
+                <p class="photo-card__meta">Strategy · Setup · Trade · Compliance</p>
+                <p class="photo-card__note">Market-entry strategy, choosing the right country and partners, company setup guidance, export/import and cross-border trade planning, local compliance and documentation coordination, and go-to-market planning.</p>
+              </div>
+            </article>
+            <article class="photo-card" id="production">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="production.jpg" alt="Digital advertising and production" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Digital Advertising &amp; Production</h3></div>
+                <p class="photo-card__meta">Films · Ads · Social · Campaigns</p>
+                <p class="photo-card__note">Brand films and corporate movies; ad clips for TV, YouTube and OTT; short-form reels for Instagram, YouTube Shorts and Facebook; social media management and content calendars; paid Meta and Google campaigns; scripting, shooting, editing and motion graphics.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="services" data-nav="Services">
+          <div class="head">
+            <p class="head__eyebrow">Services</p>
+            <h2>Seven services, from entry plan to AI agents.</h2>
+          </div>
+          <div class="cards">
+            <div><h3>Market Entry Strategy</h3><p>Research, country selection and a clear entry plan.</p></div>
+            <div><h3>Business Setup Support</h3><p>Guidance on registration, partners and documentation abroad.</p></div>
+            <div><h3>Brand Films &amp; Movies</h3><p>Corporate films, documentaries and story-led brand movies.</p></div>
+            <div><h3>Ad Clips &amp; Commercials</h3><p>15 to 60 second ads for TV, YouTube and OTT.</p></div>
+            <div><h3>Social Media Content &amp; Management</h3><p>Reels, posts, calendars and community handling.</p></div>
+            <div><h3>Performance Advertising</h3><p>Targeted Meta and Google ad campaigns with reporting.</p></div>
+            <div><h3>AI Agents</h3><p>Voice and task AI agents that handle calls, bookings, support and follow-ups.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="reels" data-nav="Reels">
+          <div class="head">
+            <p class="head__eyebrow">Reels</p>
+            <h2>Ads and reels we've made.</h2>
+            <p class="head__sub">Films, ads and reels in English, Kannada and Hindi.</p>
+          </div>
+          <figure class="x-feature">
+            <video src="meridian-intro-en.mp4#t=0.1" controls playsinline preload="metadata" aria-label="Meridian Frame intro film"></video>
+            <figcaption>Meridian Frame — Intro film</figcaption>
+          </figure>
+
+          <h3 class="x-subhead">Product ads</h3>
+          <div class="x-ads">
+            <article class="x-reel">
+              <div class="x-reel__frame x-reel__frame--wide">
+                <video src="ad-ev.mp4#t=0.1" muted loop playsinline preload="metadata" controls aria-label="Electric scooter ad"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Electric scooter ad</h3><p>Zero petrol. All thrill. · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame x-reel__frame--wide">
+                <video src="ad-buds.mp4#t=0.1" muted loop playsinline preload="metadata" controls aria-label="Wireless earbuds ad"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Wireless earbuds ad</h3><p>Pure sound. Zero wires. · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame x-reel__frame--wide">
+                <video src="ad-shoes.mp4#t=0.1" muted loop playsinline preload="metadata" controls aria-label="Running shoes ad"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Running shoes ad</h3><p>Engineered for speed. · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame x-reel__frame--wide">
+                <video src="ad-perfume.mp4#t=0.1" muted loop playsinline preload="metadata" controls aria-label="Perfume ad"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Perfume ad</h3><p>Crafted in gold. · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="x-subhead">Social reels for Oman brands</h3>
+          <div class="x-reels">
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="ansab-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Al Ansab Oasis reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Al Ansab Oasis</h3><p>Workforce partner ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="lubanor-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Lubanor reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Lubanor</h3><p>Digital marketing ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="sizzle-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Sizzle Oman reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3>Sizzle Oman</h3><p>Idea to reality ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false">Unmute</button>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="x-subhead">Work in English, Kannada and Hindi</h3>
+          <div class="x-gallery">
+            <button type="button" class="x-shot"><img src="avani-residences.jpg" alt="Avani Residences ad creative, English" loading="lazy" /><span>Avani Residences — English</span></button>
+            <button type="button" class="x-shot"><img src="poster-home.jpg" alt="Real estate ad creative, Rise above the city, English" loading="lazy" /><span>Real estate — English</span></button>
+            <button type="button" class="x-shot"><img src="kaapi-cold-kn-thumb.jpg" alt="Kaapi Cold campaign creative in Kannada" loading="lazy" /><span>Kaapi Cold — Kannada</span></button>
+            <button type="button" class="x-shot"><img src="kaapi-cold-kn.jpg" alt="Kaapi Cold product poster in Kannada" loading="lazy" /><span>Kaapi Cold — Kannada</span></button>
+            <button type="button" class="x-shot"><img src="zipp-e1-hi.jpg" alt="Zipp E1 electric scooter creative in Hindi" loading="lazy" /><span>Zipp E1 — Hindi</span></button>
+          </div>
+          <dialog class="x-lightbox" aria-label="Enlarged ad creative">
+            <img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+            <div class="x-lightbox__foot"><p class="x-lightbox__cap"></p><button type="button" class="btn x-lightbox__close">Close</button></div>
+          </dialog>
+        </section>
+
+        <section class="section" id="samples" data-nav="Website samples">
+          <div class="head">
+            <p class="head__eyebrow">Website samples</p>
+            <h2>Websites we've built.</h2>
+            <p class="head__sub">English sites for brands in Oman, built mobile-first.</p>
+          </div>
+          <div class="photo-cards x-samples">
+            <article class="photo-card" id="sample-al-ansab">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="sample-al-ansab-oasis.jpg" alt="Al Ansab Oasis website homepage" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Al Ansab Oasis</h3></div>
+                <p class="photo-card__meta">English</p>
+                <p class="photo-card__note">Workforce and manpower partner, Muscat.</p>
+                <a class="link" href="https://al-ansab-oasis.netlify.app" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </article>
+            <article class="photo-card" id="sample-lubanor">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="sample-lubanor-agency.jpg" alt="Lubanor Agency website homepage" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Lubanor Agency</h3></div>
+                <p class="photo-card__meta">English</p>
+                <p class="photo-card__note">AI-first digital marketing agency, Oman.</p>
+                <a class="link" href="https://lubanor-agency.netlify.app" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </article>
+            <article class="photo-card" id="sample-sizzle">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="sample-sizzle-oman.jpg" alt="Sizzle Oman website homepage" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Sizzle Oman</h3></div>
+                <p class="photo-card__meta">English</p>
+                <p class="photo-card__note">Branding, content and fit-out, from idea to opening.</p>
+                <a class="link" href="https://sizzle-oman.netlify.app" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </article>
+            <article class="photo-card" id="sample-taj">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="sample-taj-restaurant.jpg" alt="Taj Restaurant website homepage" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Taj Restaurant</h3></div>
+                <p class="photo-card__meta">English</p>
+                <p class="photo-card__note">Indian, Kerala, Chinese and Arabic restaurant, Al Ghubrah, Muscat.</p>
+                <a class="link" href="https://taj-restaurant-muscat.netlify.app" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </article>
+            <article class="photo-card" id="sample-adam">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos">
+                  <img src="sample-adam-bakery.jpg" alt="Adam Bakery website homepage" loading="lazy" />
+                </div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Adam Bakery</h3></div>
+                <p class="photo-card__meta">English</p>
+                <p class="photo-card__note">Lebanese-style bakery, Azaiba and Mawaleh, Muscat.</p>
+                <a class="link" href="https://adam-bakery-muscat.netlify.app" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="ai-agents" data-nav="AI Agents">
+          <div class="head">
+            <p class="head__eyebrow">AI Agents</p>
+            <h2>AI agents that answer, book and follow up for you.</h2>
+            <p class="head__sub">We design, train and launch AI agents for your business: voice agents that talk to your customers, and task agents that handle the repetitive work your team does every day.</p>
+          </div>
+          <div class="photo-cards">
+            <article class="photo-card" id="voice-agents">
+              <div class="photo-card__stage"></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Voice AI Agents</h3></div>
+                <p class="photo-card__meta">Calls · Bookings · Leads · 24/7</p>
+                <p class="photo-card__note">Natural-sounding agents that answer and make phone calls around the clock: front-desk reception, reservations and appointment booking, order taking, FAQs, lead qualification and follow-up calls, with handover to a human when needed. Multilingual: English, Hindi and Kannada.</p>
+              </div>
+            </article>
+            <article class="photo-card" id="task-agents">
+              <div class="photo-card__stage"></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Task AI Agents</h3></div>
+                <p class="photo-card__meta">Support · Sales · Operations</p>
+                <p class="photo-card__note">Agents that complete everyday human tasks: customer support on WhatsApp, website chat and email; lead follow-up and CRM updates; scheduling and reminders; data entry, invoice and document processing; order and delivery updates; and first-round candidate screening.</p>
+              </div>
+            </article>
+          </div>
+          <h3 class="x-subhead" id="sample-call">Hear a sample call</h3>
+          <div class="x-lang" role="group" aria-label="Call language">
+            <button type="button" class="x-tog" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="x-tog" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+            <button type="button" class="x-tog" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+          </div>
+          <div class="x-calls">
+            <article class="x-call" data-call="sales">
+              <div class="x-call__head">
+                <h3>Outbound sales call</h3>
+                <p>Priya, an AI agent for a real estate firm, books a 2BHK site visit</p>
+              </div>
+              <div class="x-call__ctrl">
+                <button type="button" class="x-tog" data-act="play">Play</button>
+                <button type="button" class="x-tog" data-act="pause" disabled>Pause</button>
+                <button type="button" class="x-tog" data-act="stop" disabled>Stop</button>
+              </div>
+              <p class="x-call__status" aria-live="polite"></p>
+              <ol class="x-call__lines"></ol>
+              <audio class="x-call__audio" preload="none">
+                <source data-lang="en" src="site-sales-en.mp3" type="audio/mpeg" />
+                <source data-lang="hi" src="site-sales-hi.mp3" type="audio/mpeg" />
+                <source data-lang="kn" src="site-sales-kn.mp3" type="audio/mpeg" />
+              </audio>
+            </article>
+            <article class="x-call" data-call="clinic">
+              <div class="x-call__head">
+                <h3>Inbound receptionist</h3>
+                <p>Arjun, an AI agent at a doctor's clinic, books an appointment</p>
+              </div>
+              <div class="x-call__ctrl">
+                <button type="button" class="x-tog" data-act="play">Play</button>
+                <button type="button" class="x-tog" data-act="pause" disabled>Pause</button>
+                <button type="button" class="x-tog" data-act="stop" disabled>Stop</button>
+              </div>
+              <p class="x-call__status" aria-live="polite"></p>
+              <ol class="x-call__lines"></ol>
+              <audio class="x-call__audio" preload="none">
+                <source data-lang="en" src="site-clinic-en.mp3" type="audio/mpeg" />
+                <source data-lang="hi" src="site-clinic-hi.mp3" type="audio/mpeg" />
+                <source data-lang="kn" src="site-clinic-kn.mp3" type="audio/mpeg" />
+              </audio>
+            </article>
+          </div>
+          <p class="fineprint">Sample call with AI voices. Names and businesses are fictional.</p>
+          <div class="links">
+            <a class="btn" href="/ai-agents/">Explore AI voice agents</a>
+          </div>
+          <h3 class="x-subhead">Built for your business</h3>
+          <div class="cards">
+            <div><h3>Restaurants &amp; cafés</h3><p>Take reservations and orders by phone and WhatsApp.</p></div>
+            <div><h3>Clinics &amp; salons</h3><p>Book, confirm and reschedule appointments.</p></div>
+            <div><h3>Real estate</h3><p>Qualify buyers and schedule site visits.</p></div>
+            <div><h3>Hotels &amp; hospitality</h3><p>Answer guest questions and handle bookings.</p></div>
+            <div><h3>Retail &amp; e-commerce</h3><p>Order tracking, returns and product questions.</p></div>
+            <div><h3>Service businesses</h3><p>Capture every enquiry and follow up fast.</p></div>
+          </div>
+          <h3 class="x-subhead">How we launch an agent</h3>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p></div>
+              <div><h3>Map the tasks and conversations</h3></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div><h3>Build and train on your information</h3></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div><h3>Connect to your phone line, WhatsApp, website and tools</h3></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p></div>
+              <div><h3>Go live, monitor and improve</h3></div>
+            </article>
+          </div>
+          <div class="links">
+            <a class="btn" href="#contact">Book a free AI agent demo</a>
+          </div>
+        </section>
+
+        <section class="section" id="why" data-nav="Why us">
+          <div class="head">
+            <p class="head__eyebrow">Why Meridian Frame</p>
+            <h2>Strategy and storytelling, under one roof.</h2>
+          </div>
+          <div class="cards">
+            <div><h3>One team</h3><p>The same people shape your strategy and tell your story.</p></div>
+            <div><h3>Made for each market</h3><p>Content built for each target market and language.</p></div>
+            <div><h3>Concept to launch</h3><p>From the first idea to the live campaign, under one roof.</p></div>
+            <div><h3>Clear pricing</h3><p>Transparent, milestone-based pricing.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="how" data-nav="How we work">
+          <div class="head">
+            <p class="head__eyebrow">How we work</p>
+            <h2>Four steps, starting with a free call.</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Free</p></div>
+              <div><h3>Discover</h3><p>A free call to understand your business and target markets.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div><h3>Plan</h3><p>Market strategy plus a content and campaign plan.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div><h3>Produce</h3><p>Script, shoot, edit and localise.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p></div>
+              <div><h3>Launch &amp; grow</h3><p>Publish, run ads, report results and refine.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="who" data-nav="Who we help">
+          <div class="head">
+            <p class="head__eyebrow">Who we help</p>
+            <h2>Businesses crossing a border, in either direction.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Going global</h3>
+              <ul>
+                <li>Startups going global</li>
+                <li>Exporters and manufacturers</li>
+                <li>Indian brands entering international markets</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Coming to India</h3>
+              <ul><li>International companies entering India</li></ul>
+            </div>
+            <div>
+              <h3>Sectors</h3>
+              <ul>
+                <li>Hospitality</li>
+                <li>Real estate</li>
+                <li>Education</li>
+                <li>Lifestyle brands</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow">Contact</p>
+            <h2>Tell us where you want to grow.</h2>
+          </div>
+          <div class="pair">
+            <form class="x-form" id="wa-form">
+              <h3>Send an enquiry</h3>
+              <label class="x-field">Name<input type="text" name="name" autocomplete="name" required /></label>
+              <label class="x-field">Email<input type="email" name="email" autocomplete="email" required /></label>
+              <label class="x-field">Phone (optional)<input type="text" name="phone" autocomplete="tel" /></label>
+              <label class="x-field">Service interested in
+                <select name="service">
+                  <option>Overseas Business Consultancy</option>
+                  <option>Brand Films &amp; Movies</option>
+                  <option>Ad Clips &amp; Commercials</option>
+                  <option>Social Media</option>
+                  <option>Performance Advertising</option>
+                  <option>AI Agents</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="x-field">Message<textarea name="message" rows="5" required></textarea></label>
+              <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="btn" type="submit">Send enquiry</button>
+              <p class="x-form__status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="x-stack">
+            <div class="cards">
+              <div>
+                <h3>Location</h3>
+                <p>Bengaluru, Karnataka, India. Working with clients worldwide.</p>
+              </div>
+            </div>
+            <aside class="callout" aria-label="Book a consultation">
+              <p class="callout__head">Free consultation</p>
+              <p class="callout__lead"><strong>Start with a free call.</strong> We'll learn about your business and target markets.</p>
+              <a class="btn" href="#contact">Book a free consultation</a>
+            </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>© 2026 Meridian Frame. Bengaluru, India.</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById("wa-form");
+        if (!form) return;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.querySelectorAll('a[href="#contact"]').forEach(function (a) {
+          if (form.contains(a)) return;
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            if (history.replaceState) history.replaceState(null, "", "#contact");
+            setTimeout(function () { form.elements.name.focus({ preventScroll: true }); }, reduce ? 0 : 500);
+          });
+        });
+        var btn = form.querySelector('button[type="submit"]');
+        var status = form.querySelector(".x-form__status");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = form.elements;
+          var payload = {
+            access_key: "9fedab06-5fde-4398-8495-ebed05810a67",
+            subject: "New enquiry from Meridian Frame website",
+            from_name: "Meridian Frame website",
+            name: f.name.value.trim(),
+            email: f.email.value.trim(),
+            phone: f.phone.value.trim(),
+            service: f.service.value,
+            message: f.message.value.trim(),
+            botcheck: f.botcheck.checked
+          };
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+          status.textContent = "";
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (json) {
+              if (json && json.success) {
+                status.textContent = "Thank you. Your enquiry has been sent, and we'll reply soon.";
+                form.reset();
+              } else {
+                status.textContent = "Sorry, something went wrong. Please try again.";
+              }
+            })
+            .catch(function () { status.textContent = "Sorry, something went wrong. Please try again."; })
+            .then(function () { btn.disabled = false; btn.textContent = "Send enquiry"; });
+        });
+      })();
+    </script>
+    <script src="hark.js"></script>
+    <script src="hark-cards.js"></script>
+    <script>
+      (function () {
+        var reels = document.querySelectorAll(".x-reel");
+        function play(v) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        reels.forEach(function (card) {
+          var v = card.querySelector("video");
+          var b = card.querySelector(".x-reel__sound");
+          function sync() {
+            b.textContent = v.muted ? "Unmute" : "Mute";
+            b.setAttribute("aria-pressed", String(!v.muted));
+          }
+          b.addEventListener("click", function () {
+            v.muted = !v.muted;
+            sync();
+            if (!v.muted && v.paused) play(v);
+          });
+          v.addEventListener("volumechange", sync);
+        });
+        var box = document.querySelector(".x-lightbox");
+        if (box && box.showModal) {
+          var big = box.querySelector("img");
+          var cap = box.querySelector(".x-lightbox__cap");
+          document.querySelectorAll(".x-shot").forEach(function (shot) {
+            shot.addEventListener("click", function () {
+              var img = shot.querySelector("img");
+              big.src = img.currentSrc || img.src;
+              big.alt = img.alt;
+              cap.textContent = shot.querySelector("span").textContent;
+              box.showModal();
+            });
+          });
+          box.querySelector(".x-lightbox__close").addEventListener("click", function () { box.close(); });
+          box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+        }
+        if (!("IntersectionObserver" in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var v = e.target.querySelector("video");
+            if (e.isIntersecting) play(v);
+            else if (!v.paused) v.pause();
+          });
+        }, { threshold: 0.5 });
+        reels.forEach(function (card) { io.observe(card); });
+      })();
+    </script>
+    <script>
+      (function () {
+        var CALLS = {
+          sales: {
+            who: {
+              a: { g: "f", ai: true, en: "Priya", hi: "प्रिया", kn: "ಪ್ರಿಯಾ" },
+              b: { g: "m", en: "Rahul", hi: "राहुल", kn: "ರಾಹುಲ್" }
+            },
+            lines: [
+              { s: "a", en: "Hello, am I speaking with Mr. Rahul? This is Priya calling from Greenfield Homes.", hi: "नमस्ते, क्या मैं राहुल जी से बात कर रही हूँ? मैं ग्रीनफ़ील्ड होम्स से प्रिया बोल रही हूँ।", kn: "ನಮಸ್ಕಾರ, ರಾಹುಲ್ ಅವರ ಜೊತೆ ಮಾತಾಡ್ತಿದ್ದೀನಾ? ನಾನು ಗ್ರೀನ್‌ಫೀಲ್ಡ್ ಹೋಮ್ಸ್‌ನಿಂದ ಪ್ರಿಯಾ ಮಾತಾಡ್ತಿದ್ದೀನಿ." },
+              { s: "b", en: "Yes, this is Rahul. Tell me.", hi: "हाँ, मैं राहुल बोल रहा हूँ। बताइए।", kn: "ಹೌದು, ರಾಹುಲ್ ಮಾತಾಡ್ತಿದ್ದೀನಿ. ಹೇಳಿ." },
+              { s: "a", en: "You enquired about a 2BHK on our website. We have a few ready units in Whitefield. Would you like to come for a site visit?", hi: "आपने हमारी वेबसाइट पर 2BHK के बारे में पूछा था। व्हाइटफ़ील्ड में हमारे कुछ रेडी यूनिट हैं। क्या आप साइट विज़िट के लिए आना चाहेंगे?", kn: "ನೀವು ನಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ 2BHK ಬಗ್ಗೆ ವಿಚಾರಿಸಿದ್ರಿ. ವೈಟ್‌ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಕೆಲವು ರೆಡಿ ಮನೆಗಳಿವೆ. ಸೈಟ್ ವಿಸಿಟ್‌ಗೆ ಬರ್ತೀರಾ?" },
+              { s: "b", en: "I saw the listing, but honestly the price looks a bit high for me.", hi: "लिस्टिंग देखी थी, पर सच कहूँ तो कीमत मेरे लिए थोड़ी ज़्यादा है।", kn: "ಲಿಸ್ಟಿಂಗ್ ನೋಡಿದೆ, ಆದ್ರೆ ನಿಜ ಹೇಳ್ಬೇಕಂದ್ರೆ ಬೆಲೆ ನನಗೆ ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಅನಿಸ್ತು." },
+              { s: "a", en: "I understand. This month there's a festive offer of two lakhs off, and we can help with home-loan EMIs through our partner banks.", hi: "मैं समझ सकती हूँ। इस महीने दो लाख रुपये की छूट का फ़ेस्टिव ऑफ़र चल रहा है, और पार्टनर बैंकों से होम लोन की EMI में भी हम मदद कर सकते हैं।", kn: "ಅರ್ಥ ಆಗುತ್ತೆ. ಈ ತಿಂಗಳು ಎರಡು ಲಕ್ಷ ರೂಪಾಯಿ ಕಡಿಮೆ ಮಾಡೋ ಹಬ್ಬದ ಆಫರ್ ಇದೆ, ಮತ್ತೆ ಪಾರ್ಟ್ನರ್ ಬ್ಯಾಂಕ್‌ಗಳ ಮೂಲಕ ಹೋಮ್ ಲೋನ್ EMIಗೆ ನಾವು ಸಹಾಯ ಮಾಡ್ತೀವಿ." },
+              { s: "b", en: "Two lakhs off? That's better. Roughly what would the EMI be?", hi: "दो लाख की छूट? यह तो अच्छा है। EMI लगभग कितनी होगी?", kn: "ಎರಡು ಲಕ್ಷ ಕಡಿಮೆನಾ? ಅದು ಒಳ್ಳೇದು. EMI ಸುಮಾರು ಎಷ್ಟಾಗುತ್ತೆ?" },
+              { s: "a", en: "Around thirty-two thousand a month, depending on the bank. Our advisor will go through the exact numbers with you at the visit.", hi: "बैंक के हिसाब से करीब बत्तीस हज़ार रुपये महीना। विज़िट पर हमारे सलाहकार आपको पूरा हिसाब समझा देंगे।", kn: "ಬ್ಯಾಂಕ್ ಮೇಲೆ ಅವಲಂಬಿಸಿ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಮೂವತ್ತೆರಡು ಸಾವಿರ. ವಿಸಿಟ್‌ನಲ್ಲಿ ನಮ್ಮ ಸಲಹೆಗಾರರು ಪೂರ್ತಿ ಲೆಕ್ಕ ವಿವರಿಸ್ತಾರೆ." },
+              { s: "b", en: "Okay, I can come this Saturday.", hi: "ठीक है, मैं इस शनिवार आ सकता हूँ।", kn: "ಸರಿ, ಈ ಶನಿವಾರ ಬರ್ತೀನಿ." },
+              { s: "a", en: "Great. I've booked your visit for Saturday at 11 am. You'll get the location on WhatsApp shortly.", hi: "बढ़िया। मैंने आपकी विज़िट शनिवार सुबह ग्यारह बजे बुक कर दी है। लोकेशन थोड़ी देर में व्हाट्सऐप पर आ जाएगी।", kn: "ಒಳ್ಳೇದು. ನಿಮ್ಮ ವಿಸಿಟ್ ಅನ್ನು ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ ಹನ್ನೊಂದು ಗಂಟೆಗೆ ಬುಕ್ ಮಾಡಿದ್ದೀನಿ. ಲೊಕೇಶನ್ ಸ್ವಲ್ಪ ಹೊತ್ತಲ್ಲಿ ವಾಟ್ಸಾಪ್‌ಗೆ ಬರುತ್ತೆ." },
+              { s: "b", en: "Perfect, thank you.", hi: "बहुत बढ़िया, धन्यवाद।", kn: "ತುಂಬಾ ಒಳ್ಳೇದು, ಧನ್ಯವಾದಗಳು." }
+            ]
+          },
+          clinic: {
+            who: {
+              a: { g: "m", ai: true, en: "Arjun", hi: "अर्जुन", kn: "ಅರ್ಜುನ್" },
+              b: { g: "f", en: "Anita", hi: "अनीता", kn: "ಅನಿತಾ" }
+            },
+            lines: [
+              { s: "a", en: "Good morning, Sunrise Clinic. This is Arjun, how can I help you?", hi: "नमस्ते, सनराइज़ क्लिनिक। मैं अर्जुन बोल रहा हूँ, बताइए मैं आपकी क्या मदद कर सकता हूँ?", kn: "ನಮಸ್ಕಾರ, ಸನ್‌ರೈಸ್ ಕ್ಲಿನಿಕ್. ನಾನು ಅರ್ಜುನ್, ಹೇಳಿ ಏನು ಸಹಾಯ ಮಾಡ್ಲಿ?" },
+              { s: "b", en: "Hi, I'd like to book an appointment with Dr. Mehta.", hi: "नमस्ते, मुझे डॉक्टर मेहता के साथ अपॉइंटमेंट बुक करना है।", kn: "ನಮಸ್ಕಾರ, ಡಾಕ್ಟರ್ ಮೆಹ್ತಾ ಅವರ ಜೊತೆ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡ್ಬೇಕಿತ್ತು." },
+              { s: "a", en: "Of course. May I have your name? And is this your first visit?", hi: "ज़रूर। आपका नाम बताइए, और क्या आप पहली बार आ रही हैं?", kn: "ಖಂಡಿತ. ನಿಮ್ಮ ಹೆಸರು ಹೇಳ್ತೀರಾ? ಇದು ನಿಮ್ಮ ಮೊದಲ ಭೇಟಿನಾ?" },
+              { s: "b", en: "It's Anita Rao. Yes, it's my first time.", hi: "मेरा नाम अनीता राव है। हाँ, पहली बार आ रही हूँ।", kn: "ನನ್ನ ಹೆಸರು ಅನಿತಾ ರಾವ್. ಹೌದು, ಇದೇ ಮೊದಲ ಸಲ." },
+              { s: "a", en: "Thank you, Anita. Dr. Mehta has slots tomorrow at 10:30 am or 4 pm. Which suits you?", hi: "धन्यवाद, अनीता जी। डॉक्टर मेहता के पास कल सुबह साढ़े दस बजे या शाम चार बजे का समय है। आपको कौन सा ठीक रहेगा?", kn: "ಧನ್ಯವಾದ, ಅನಿತಾ ಅವರೇ. ಡಾಕ್ಟರ್ ಮೆಹ್ತಾ ಅವರಿಗೆ ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಹತ್ತೂವರೆಗೆ ಅಥವಾ ಸಂಜೆ ನಾಲ್ಕು ಗಂಟೆಗೆ ಸಮಯ ಇದೆ. ಯಾವುದು ಆಗುತ್ತೆ?" },
+              { s: "b", en: "4 pm works. What are the clinic timings, by the way?", hi: "शाम चार बजे ठीक है। वैसे क्लिनिक का समय क्या है?", kn: "ಸಂಜೆ ನಾಲ್ಕು ಗಂಟೆ ಆಗುತ್ತೆ. ಅಂದಹಾಗೆ, ಕ್ಲಿನಿಕ್ ಟೈಮಿಂಗ್ಸ್ ಏನು?" },
+              { s: "a", en: "We're open Monday to Saturday, 9 am to 1 pm and 4 pm to 8 pm. We're closed on Sundays.", hi: "हम सोमवार से शनिवार, सुबह नौ से दोपहर एक बजे तक और शाम चार से रात आठ बजे तक खुले रहते हैं। रविवार को क्लिनिक बंद रहता है।", kn: "ಸೋಮವಾರದಿಂದ ಶನಿವಾರ, ಬೆಳಿಗ್ಗೆ ಒಂಬತ್ತರಿಂದ ಮಧ್ಯಾಹ್ನ ಒಂದು ಗಂಟೆವರೆಗೆ ಮತ್ತು ಸಂಜೆ ನಾಲ್ಕರಿಂದ ರಾತ್ರಿ ಎಂಟರವರೆಗೆ ತೆರೆದಿರುತ್ತೆ. ಭಾನುವಾರ ರಜೆ." },
+              { s: "b", en: "Great. Will I get a confirmation?", hi: "बढ़िया। क्या मुझे कन्फ़र्मेशन मिलेगा?", kn: "ಒಳ್ಳೇದು. ನನಗೆ ಕನ್ಫರ್ಮೇಶನ್ ಬರುತ್ತಾ?" },
+              { s: "a", en: "Yes, you're booked for tomorrow at 4 pm. You'll get a confirmation SMS in a minute. Please come ten minutes early.", hi: "जी हाँ, आपका अपॉइंटमेंट कल शाम चार बजे बुक हो गया है। एक मिनट में आपको कन्फ़र्मेशन SMS आ जाएगा। कृपया दस मिनट पहले आ जाइए।", kn: "ಹೌದು, ನಾಳೆ ಸಂಜೆ ನಾಲ್ಕು ಗಂಟೆಗೆ ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಆಗಿದೆ. ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಕನ್ಫರ್ಮೇಶನ್ SMS ಬರುತ್ತೆ. ದಯವಿಟ್ಟು ಹತ್ತು ನಿಮಿಷ ಮುಂಚೆ ಬನ್ನಿ." },
+              { s: "b", en: "Thank you so much.", hi: "बहुत-बहुत धन्यवाद।", kn: "ತುಂಬಾ ಧನ್ಯವಾದಗಳು." }
+            ]
+          }
+        };
+        var LANGS = { en: { code: "en-IN" }, hi: { code: "hi-IN" }, kn: { code: "kn-IN" } };
+        var TIMES = {
+          "sales-en": [0.0, 5.54, 7.51, 15.43, 19.48, 27.69, 32.14, 39.96, 42.31, 49.06],
+          "sales-hi": [0.0, 5.73, 8.5, 17.44, 21.78, 31.85, 36.74, 44.53, 47.33, 54.78],
+          "sales-kn": [0.0, 6.17, 8.74, 17.31, 22.2, 32.76, 37.57, 45.73, 47.98, 55.82],
+          "clinic-en": [0.0, 3.45, 6.91, 10.65, 13.74, 19.46, 23.15, 28.8, 31.16, 37.54],
+          "clinic-hi": [0.0, 5.18, 9.15, 14.39, 18.02, 25.39, 29.01, 40.14, 43.04, 52.82],
+          "clinic-kn": [0.0, 5.52, 9.76, 13.99, 18.15, 27.43, 32.24, 43.3, 46.02, 55.3]
+        };
+        var lang = "en";
+        var players = Array.prototype.slice.call(document.querySelectorAll(".x-call"));
+        var langBtns = document.querySelectorAll(".x-lang .x-tog");
+
+        function render() {
+          players.forEach(function (p) {
+            var c = CALLS[p.dataset.call];
+            var ol = p.querySelector(".x-call__lines");
+            ol.lang = LANGS[lang].code;
+            ol.innerHTML = "";
+            c.lines.forEach(function (l) {
+              var w = c.who[l.s];
+              var li = document.createElement("li");
+              var b = document.createElement("span");
+              b.className = "x-call__who";
+              b.textContent = w[lang] + (w.ai ? " · AI agent" : "");
+              var t = document.createElement("span");
+              t.textContent = l[lang];
+              li.appendChild(b);
+              li.appendChild(t);
+              ol.appendChild(li);
+            });
+          });
+        }
+
+        function audioOf(p) { return p.querySelector(".x-call__audio"); }
+        function srcFor(p) {
+          var s = audioOf(p).querySelector('source[data-lang="' + lang + '"]');
+          return s ? s.src : "";
+        }
+        function ui(p) {
+          var a = audioOf(p);
+          var playing = !a.paused && !a.ended;
+          var play = p.querySelector('[data-act="play"]');
+          play.textContent = p._on && !playing ? "Resume" : "Play";
+          play.disabled = playing;
+          p.querySelector('[data-act="pause"]').disabled = !playing;
+          p.querySelector('[data-act="stop"]').disabled = !p._on;
+        }
+        function mark(p, i) {
+          p.querySelectorAll(".x-call__lines li").forEach(function (li, n) {
+            li.classList.toggle("is-speaking", n === i);
+          });
+        }
+        function stop(p) {
+          var a = audioOf(p);
+          a.pause();
+          try { a.currentTime = 0; } catch (e) {}
+          p._on = false;
+          mark(p, -1);
+          ui(p);
+        }
+        function setSrc(p) {
+          var a = audioOf(p);
+          a.pause();
+          a.src = srcFor(p);
+          a.load();
+          p._on = false;
+          mark(p, -1);
+          ui(p);
+        }
+
+        render();
+        players.forEach(function (p) {
+          var a = audioOf(p);
+          a.src = srcFor(p);
+          p.querySelector('[data-act="play"]').addEventListener("click", function () {
+            players.forEach(function (o) { if (o !== p && o._on) stop(o); });
+            p._on = true;
+            var r = a.play();
+            if (r && r.catch) r.catch(function () { ui(p); });
+            ui(p);
+          });
+          p.querySelector('[data-act="pause"]').addEventListener("click", function () { a.pause(); });
+          p.querySelector('[data-act="stop"]').addEventListener("click", function () { stop(p); });
+          a.addEventListener("play", function () { ui(p); });
+          a.addEventListener("pause", function () { ui(p); });
+          a.addEventListener("ended", function () { stop(p); });
+          a.addEventListener("timeupdate", function () {
+            if (!p._on) return;
+            var t = TIMES[p.dataset.call + "-" + lang] || [];
+            var i = -1;
+            for (var n = 0; n < t.length; n++) { if (t[n] <= a.currentTime) i = n; }
+            mark(p, i);
+          });
+          ui(p);
+        });
+        langBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            lang = b.dataset.lang;
+            langBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+            render();
+            players.forEach(setSrc);
+          });
+        });
+      })();
+    </script>
+    <script src="js/depth.js" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="js/hero3d.js"></script>
+  </body>
+</html>

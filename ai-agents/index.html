@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Voice AI — AI voice agents by Meridian Frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-lang { justify-self: end; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--fill-tertiary); }
+      .x-lang button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer; }
+      .x-lang button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-primary { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-price { margin: 12px 0; font: var(--type-body-strong); }
+      .cards .links { margin-top: 12px; }
+      .x-ind { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .x-ind li { padding: 14px 16px; border-radius: var(--r-s); background: var(--fill-tertiary); font: var(--type-body); }
+      .x-ind--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-bottom: 8px; }
+      .x-ind strong { display: block; font: var(--type-body-strong); }
+      .x-ind small { display: block; margin-top: 2px; font: var(--type-small); color: var(--text-secondary); }
+      .x-ind li.x-ind__all { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-form label { display: grid; gap: 6px; font: var(--type-label); color: var(--text-secondary); }
+      .x-form .x-wide { grid-column: 1 / -1; }
+      .x-form input, .x-form select, .x-form textarea { width: 100%; min-height: var(--tap); padding: 10px 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); }
+      .x-form textarea { min-height: 110px; resize: vertical; }
+      .x-form button { justify-self: start; cursor: pointer; }
+      .x-policies { display: grid; gap: 8px; }
+      .x-policies details { padding: 16px 22px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-policies summary { min-height: 28px; font: var(--type-heading); cursor: pointer; }
+      .x-policies details p { margin-top: 10px; max-width: 68ch; }
+      .x-calls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .x-call { display: grid; align-content: start; gap: 14px; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-call h3 { font: var(--type-heading); }
+      .x-call__meta { margin-top: 4px; font: var(--type-small); color: var(--text-secondary); }
+      .x-call__ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-call__ctrl button { cursor: pointer; }
+      .x-call__ctrl button:disabled { opacity: 0.45; cursor: default; }
+      .x-call__note { font: var(--type-small); color: var(--text-secondary); min-height: 1em; }
+      .x-lines { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .x-lines li { padding: 10px 12px; border: 1px solid transparent; border-radius: var(--r-s); font: var(--type-body); transition: background var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+      .x-lines li b { display: block; font: var(--type-tag); color: var(--text-secondary); }
+      .x-lines li.is-on { background: var(--fill-primary-on); border-color: var(--stroke-primary); }
+      .x-lines li.is-on b { color: var(--text-primary); }
+      .x-form .x-hp { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; opacity: 0; pointer-events: none; }
+      .x-form button:disabled { opacity: 0.6; cursor: default; }
+      @media (max-width: 799px) { .x-calls { grid-template-columns: 1fr; } }
+      @media (max-width: 599px) {
+        .x-call { padding: 18px; }
+        .x-lang button { min-height: var(--tap); }
+        .x-form { grid-template-columns: 1fr; padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <div class="x-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+        <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+      </div>
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="image-dab625b4.png" alt="A reception desk with a glowing voice waveform and a headset" data-i18n-alt="h_alt" />
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-i18n="h_eye">By Meridian Frame</p>
+            <h1 data-i18n="h_title">Meridian Voice AI</h1>
+            <p class="hero__sub" data-i18n="h_sub">AI voice agents that sell, book and answer calls 24/7 — male and female voices in English, Kannada, Hindi and more.</p>
+            <div class="links">
+              <a class="btn x-primary" href="#demo" data-i18n="b_live">Book a live demo</a>
+              <a class="btn" href="#demo" data-pay data-i18n="b_pay">Pay &amp; start</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="sample" data-nav="Sample calls">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s0_eye">Hear a sample call</p>
+            <h2 data-i18n="s0_h">Two calls, start to finish: one that sells, one that answers.</h2>
+            <p class="head__sub" data-i18n="s0_sub">Sample demo — the live demo uses our real AI voice agents.</p>
+          </div>
+          <div class="x-calls">
+            <div class="x-call" data-call="a">
+              <div>
+                <h3 data-i18n="ca_h">Outbound sales call</h3>
+                <p class="x-call__meta" data-i18n="ca_m">Priya, female AI agent at a real estate firm, calls a lead about a 2BHK site visit.</p>
+              </div>
+              <div class="x-call__ctrl">
+                <button class="btn x-primary" type="button" data-act="play" data-i18n="play">Play</button>
+                <button class="btn" type="button" data-act="pause" data-i18n="pause">Pause</button>
+                <button class="btn" type="button" data-act="stop" data-i18n="stop">Stop</button>
+              </div>
+              <p class="x-call__note" aria-live="polite"></p>
+              <audio class="x-audio" preload="none">
+                <source data-lang="en" src="voiceai-a-en.mp3" type="audio/mpeg" />
+                <source data-lang="kn" src="voiceai-a-kn.mp3" type="audio/mpeg" />
+                <source data-lang="hi" src="voiceai-a-hi.mp3" type="audio/mpeg" />
+              </audio>
+              <ol class="x-lines"></ol>
+            </div>
+            <div class="x-call" data-call="b">
+              <div>
+                <h3 data-i18n="cb_h">Inbound receptionist</h3>
+                <p class="x-call__meta" data-i18n="cb_m">Arjun, male AI agent, answers a doctor's clinic and books a caller's appointment.</p>
+              </div>
+              <div class="x-call__ctrl">
+                <button class="btn x-primary" type="button" data-act="play" data-i18n="play">Play</button>
+                <button class="btn" type="button" data-act="pause" data-i18n="pause">Pause</button>
+                <button class="btn" type="button" data-act="stop" data-i18n="stop">Stop</button>
+              </div>
+              <p class="x-call__note" aria-live="polite"></p>
+              <audio class="x-audio" preload="none">
+                <source data-lang="en" src="voiceai-b-en.mp3" type="audio/mpeg" />
+                <source data-lang="kn" src="voiceai-b-kn.mp3" type="audio/mpeg" />
+                <source data-lang="hi" src="voiceai-b-hi.mp3" type="audio/mpeg" />
+              </audio>
+              <ol class="x-lines"></ol>
+            </div>
+          </div>
+          <p class="fineprint" data-i18n="calls_note">Sample calls with AI voices. Names and businesses are fictional.</p>
+        </section>
+
+        <section class="section" id="agents" data-nav="Agents">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s1_eye">What our agents do</p>
+            <h2 data-i18n="s1_h">Four agents, one for every call your business makes or takes.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-i18n="c1_h">Outbound sales &amp; rental calls</h3>
+              <ul>
+                <li data-i18n="c1_1">Lead calling</li>
+                <li data-i18n="c1_2">Follow-ups</li>
+                <li data-i18n="c1_3">Offers and promotions</li>
+                <li data-i18n="c1_4">Appointment setting</li>
+                <li data-i18n="c1_5">Payment reminders</li>
+                <li data-i18n="mf">Male or female voice</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="c2_h">Inbound call answering</h3>
+              <ul>
+                <li data-i18n="c2_1">Answers every call</li>
+                <li data-i18n="c2_2">Handles FAQs</li>
+                <li data-i18n="c2_3">Takes orders and bookings</li>
+                <li data-i18n="c2_4">Transfers to a human</li>
+                <li data-i18n="mf">Male or female voice</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="c3_h">AI receptionist</h3>
+              <ul>
+                <li data-i18n="c3_1">Greets callers</li>
+                <li data-i18n="c3_2">Books appointments</li>
+                <li data-i18n="c3_3">Routes calls</li>
+                <li data-i18n="c3_4">Takes messages</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="c4_h">AI secretary</h3>
+              <ul>
+                <li data-i18n="c4_1">Manages your calendar</li>
+                <li data-i18n="c4_2">Sends reminders</li>
+                <li data-i18n="c4_3">Call summaries</li>
+                <li data-i18n="c4_4">WhatsApp, SMS and email follow-ups</li>
+                <li data-i18n="c4_5">CRM updates</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="voices" data-nav="Voices">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s2_eye">Choose a voice</p>
+            <h2 data-i18n="s2_h">Pick a male or female agent, in the tone that fits your brand.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-i18n="v1_h">Male agent</h3>
+              <p data-i18n="v1_p">A confident male voice for sales, support and reception.</p>
+              <ul>
+                <li data-i18n="t1">Warm</li>
+                <li data-i18n="t2">Professional</li>
+                <li data-i18n="t3">Energetic</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="v2_h">Female agent</h3>
+              <p data-i18n="v2_p">A clear female voice for sales, support and reception.</p>
+              <ul>
+                <li data-i18n="t1">Warm</li>
+                <li data-i18n="t2">Professional</li>
+                <li data-i18n="t3">Energetic</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prose">
+            <p data-i18n="v_note">Every agent is multilingual — English, Kannada, Hindi and more — and gets a custom name and a script written for your business.</p>
+          </div>
+        </section>
+
+        <section class="section" id="industries" data-nav="Industries">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s3_eye">Industries</p>
+            <h2 data-i18n="s3_h">Built for every business that runs on calls.</h2>
+          </div>
+          <ul class="x-ind x-ind--wide">
+            <li><strong data-i18n="i1">Lawyers' offices</strong><small data-i18n="e1">Client intake, hearing reminders</small></li>
+            <li><strong data-i18n="i2">Real estate offices</strong><small data-i18n="e2">Lead calls, site-visit bookings</small></li>
+            <li><strong data-i18n="i3">Trading companies</strong><small data-i18n="e3">Order follow-ups, supplier calls</small></li>
+            <li><strong data-i18n="i4">Doctors' clinics</strong><small data-i18n="e4">Appointments, reminders</small></li>
+            <li><strong data-i18n="i5">Laboratories</strong><small data-i18n="e5">Test bookings, report-ready calls</small></li>
+            <li><strong data-i18n="i6">Medical shops and pharmacies</strong><small data-i18n="e6">Refill reminders, order taking</small></li>
+            <li><strong data-i18n="i7">Nursing homes</strong><small data-i18n="e7">Family updates, visitor scheduling</small></li>
+          </ul>
+          <ul class="x-ind">
+            <li data-i18n="o1">Hospitals</li>
+            <li data-i18n="o2">Restaurants and hotels</li>
+            <li data-i18n="o3">Retail and e-commerce</li>
+            <li data-i18n="o4">Education and coaching</li>
+            <li data-i18n="o5">Banking, insurance and finance</li>
+            <li data-i18n="o6">Automotive</li>
+            <li data-i18n="o7">Salons and spas</li>
+            <li data-i18n="o8">Logistics</li>
+            <li data-i18n="o9">Professional services</li>
+            <li data-i18n="o10">Travel</li>
+            <li data-i18n="o11">Government and NGOs</li>
+            <li class="x-ind__all" data-i18n="i_more">And many more</li>
+          </ul>
+        </section>
+
+        <section class="section" id="how" data-nav="How it works">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s4_eye">How it works</p>
+            <h2 data-i18n="s4_h">From demo to live calls in four steps.</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p></div>
+              <div>
+                <h3 data-i18n="st1_h">Live demo call</h3>
+                <p data-i18n="st1_p">Hear the agent on a real call and tell us what you need.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div>
+                <h3 data-i18n="st2_h">We train the agent on your business and script</h3>
+                <p data-i18n="st2_p">Your products, prices, FAQs and script, in your languages.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div>
+                <h3 data-i18n="st3_h">Connect your phone number</h3>
+                <p data-i18n="st3_p">Use your existing business number or a new one.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p></div>
+              <div>
+                <h3 data-i18n="st4_h">Go live</h3>
+                <p data-i18n="st4_p">Follow every call on your dashboard, with reports and call recordings.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="plans" data-nav="Plans">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s5_eye">Pricing · buy or rent</p>
+            <h2 data-i18n="s5_h">Pricing discussed personally after your live demo.</h2>
+          </div>
+          <div class="prose">
+            <p data-i18n="custom"><strong>Custom pricing for every business:</strong> it depends on your business, its nature, and what you need the agents to do — sales calling, answering calls, or office work as your secretary or receptionist. We tailor it after your live demo.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-i18n="p1_h">Rent — Starter</h3>
+              <p data-i18n="p1_p">One agent, billed monthly.</p>
+              <div class="links">
+                <a class="btn x-primary" href="#demo" data-i18n="b_live">Book a live demo</a>
+                <a class="btn" href="#demo" data-pay data-i18n="b_pay">Pay &amp; start</a>
+              </div>
+            </div>
+            <div>
+              <h3 data-i18n="p2_h">Rent — Business</h3>
+              <p data-i18n="p2_p">Multiple agents, inbound and outbound, billed monthly.</p>
+              <div class="links">
+                <a class="btn x-primary" href="#demo" data-i18n="b_live">Book a live demo</a>
+                <a class="btn" href="#demo" data-pay data-i18n="b_pay">Pay &amp; start</a>
+              </div>
+            </div>
+            <div>
+              <h3 data-i18n="p3_h">Buy — Own your agent</h3>
+              <p data-i18n="p3_p">One-time setup, yours to keep, with optional support.</p>
+              <div class="links">
+                <a class="btn x-primary" href="#demo" data-i18n="b_live">Book a live demo</a>
+                <a class="btn" href="#demo" data-pay data-i18n="b_pay">Pay &amp; start</a>
+              </div>
+            </div>
+          </div>
+          <aside class="callout" aria-label="Next step">
+            <p class="callout__lead" data-i18n="cta">Interested? <strong>Book a live demo</strong> — we'll show the agent working on your business, then share pricing personally.</p>
+            <p class="fineprint" data-i18n="pay_note">“Pay &amp; start” is for clients who have already agreed a price.</p>
+            <a class="btn x-primary" href="#demo" data-i18n="b_live">Book a live demo</a>
+          </aside>
+        </section>
+
+        <section class="section" id="pay" data-nav="Payment">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s6_eye">Payment</p>
+            <h2 data-i18n="s6_h">Pay securely</h2>
+            <p class="head__sub" data-i18n="s6_sub">Pay through Razorpay by UPI, cards, net banking or wallets.</p>
+          </div>
+          <div class="links" id="razorpay">
+            <!-- RAZORPAY: paste your Payment Button script here (data-payment_button_id="pl_XXXX") -->
+            <a class="btn x-primary" href="#demo" data-pay data-i18n="rz">Pay securely with Razorpay — UPI, cards, net banking</a>
+          </div>
+          <p class="fineprint" data-i18n="gst">Invoices with GST on request.</p>
+        </section>
+
+        <section class="section" id="why" data-nav="Why us">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s7_eye">Why Meridian Voice AI</p>
+            <h2 data-i18n="s7_h">Every call answered, at a fraction of the staffing cost.</h2>
+          </div>
+          <div class="cards">
+            <div><h3 data-i18n="w1_h">24/7</h3><p data-i18n="w1_p">Your agent never sleeps, takes leave or puts callers on hold.</p></div>
+            <div><h3 data-i18n="w2_h">No missed calls</h3><p data-i18n="w2_p">Every call is answered, even when many come at once.</p></div>
+            <div><h3 data-i18n="w3_h">Lower staffing cost</h3><p data-i18n="w3_p">Handle more calls without hiring more people.</p></div>
+            <div><h3 data-i18n="w4_h">Human handoff</h3><p data-i18n="w4_p">Passes the call to your staff whenever a caller needs a person.</p></div>
+            <div><h3 data-i18n="w5_h">Recordings and transcripts</h3><p data-i18n="w5_p">Every call recorded and written out, so you can check any conversation.</p></div>
+            <div><h3 data-i18n="w6_h">Data privacy</h3><p data-i18n="w6_p">Your call data stays private and is used only for your business.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="faq" data-nav="FAQ">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s8_eye">FAQ</p>
+            <h2 data-i18n="s8_h">Questions business owners ask us.</h2>
+          </div>
+          <div class="cards">
+            <div><h3 data-i18n="q1">Do callers know it's AI?</h3><p data-i18n="a1">The agent sounds natural, but we recommend telling callers they are speaking with an AI assistant, and we follow local rules on disclosure.</p></div>
+            <div><h3 data-i18n="q2">Which languages?</h3><p data-i18n="a2">English, Kannada, Hindi and more. Tell us the languages your callers speak and we set the agent up for them.</p></div>
+            <div><h3 data-i18n="q3">Can it transfer to my staff?</h3><p data-i18n="a3">Yes. The agent hands the call to a person on your team whenever the caller asks or the conversation needs it.</p></div>
+            <div><h3 data-i18n="q4">Can I use my existing number?</h3><p data-i18n="a4">Yes, we connect the agent to your current business number, or set you up with a new one.</p></div>
+            <div><h3 data-i18n="q5">What's the difference between buying and renting?</h3><p data-i18n="a5">Renting is a monthly plan. Buying is a one-time setup: the agent is yours to keep, with optional support.</p></div>
+            <div><h3 data-i18n="q6">How fast can we go live?</h3><p data-i18n="a6">Typically within days after the demo.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="demo" data-nav="Demo">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s9_eye">Book a live demo</p>
+            <h2 data-i18n="s9_h">Hear your own AI agent on a live call.</h2>
+            <p class="head__sub" data-i18n="s9_sub">Fill this in and we'll be in touch soon to schedule your demo.</p>
+          </div>
+            <form class="x-form" id="demo-form">
+              <label><span data-i18n="f_name">Name</span><input name="name" autocomplete="name" required /></label>
+              <label><span data-i18n="f_biz">Business name</span><input name="business" autocomplete="organization" /></label>
+              <label><span data-i18n="f_phone">Phone</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+              <label><span data-i18n="f_ind">Industry</span>
+                <select name="industry">
+                  <option value="Lawyers' office" data-i18n="i1">Lawyers' offices</option>
+                  <option value="Real estate office" data-i18n="i2">Real estate offices</option>
+                  <option value="Trading company" data-i18n="i3">Trading companies</option>
+                  <option value="Doctor's clinic" data-i18n="i4">Doctors' clinics</option>
+                  <option value="Laboratory" data-i18n="i5">Laboratories</option>
+                  <option value="Medical shop / pharmacy" data-i18n="i6">Medical shops and pharmacies</option>
+                  <option value="Nursing home" data-i18n="i7">Nursing homes</option>
+                  <option value="Hospital" data-i18n="o1">Hospitals</option>
+                  <option value="Restaurants and hotels" data-i18n="o2">Restaurants and hotels</option>
+                  <option value="Retail and e-commerce" data-i18n="o3">Retail and e-commerce</option>
+                  <option value="Education and coaching" data-i18n="o4">Education and coaching</option>
+                  <option value="Banking, insurance and finance" data-i18n="o5">Banking, insurance and finance</option>
+                  <option value="Automotive" data-i18n="o6">Automotive</option>
+                  <option value="Salons and spas" data-i18n="o7">Salons and spas</option>
+                  <option value="Logistics" data-i18n="o8">Logistics</option>
+                  <option value="Professional services" data-i18n="o9">Professional services</option>
+                  <option value="Travel" data-i18n="o10">Travel</option>
+                  <option value="Government and NGOs" data-i18n="o11">Government and NGOs</option>
+                  <option value="Other" data-i18n="other">Other</option>
+                </select>
+              </label>
+              <label><span data-i18n="f_need">What you need</span>
+                <select name="need">
+                  <option value="Outbound sales" data-i18n="n1">Outbound sales</option>
+                  <option value="Inbound answering" data-i18n="n2">Inbound answering</option>
+                  <option value="Receptionist" data-i18n="n3">Receptionist</option>
+                  <option value="Secretary" data-i18n="n4">Secretary</option>
+                </select>
+              </label>
+              <label><span data-i18n="f_voice">Preferred voice</span>
+                <select name="voice">
+                  <option value="Male" data-i18n="vm">Male</option>
+                  <option value="Female" data-i18n="vf">Female</option>
+                </select>
+              </label>
+              <label><span data-i18n="f_lang">Call language</span>
+                <select name="language">
+                  <option value="English" data-i18n="l_en">English</option>
+                  <option value="Kannada" data-i18n="l_kn">Kannada</option>
+                  <option value="Hindi" data-i18n="l_hi">Hindi</option>
+                  <option value="Other" data-i18n="other">Other</option>
+                </select>
+              </label>
+              <label class="x-wide"><span data-i18n="f_msg">Message</span><textarea name="message"></textarea></label>
+              <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="btn x-primary" type="submit" data-i18n="f_submit">Request a demo</button>
+              <p class="fineprint x-wide" id="demo-thanks" role="status" hidden data-i18n="f_thanks">Thank you. Your request has been sent, and we'll be in touch soon to schedule your demo.</p>
+            </form>
+        </section>
+
+        <section class="section" id="policies" data-nav="Policies">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="s10_eye">Policies</p>
+            <h2 data-i18n="s10_h">Terms, privacy and refunds.</h2>
+          </div>
+          <div class="x-policies">
+            <details id="terms">
+              <summary data-i18n="ft_terms">Terms</summary>
+              <p data-i18n="pol_t">Meridian Voice AI is a service of Meridian Frame. Plan, scope and price are agreed with you before work starts. You are responsible for the scripts, numbers and calling lists you give us, and for following local calling and consent rules. We may pause the service in case of misuse or unpaid invoices.</p>
+            </details>
+            <details id="privacy">
+              <summary data-i18n="ft_priv">Privacy</summary>
+              <p data-i18n="pol_p">We collect the details you send us (name, business, phone) and the call recordings and transcripts your agent creates. We use them only to provide and improve your service, never sell them, and delete them on request. Contact us through the form above about your data.</p>
+            </details>
+            <details id="refund">
+              <summary data-i18n="ft_ref">Refund &amp; cancellation policy</summary>
+              <p data-i18n="pol_r">Rental plans are billed monthly and can be cancelled any time before the next billing date; the month already paid is not refunded. The setup fee for a purchased agent is refunded in full if you cancel before training starts, and is not refundable once the agent is delivered. Approved refunds go back to the original payment method within 5–7 working days.</p>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p><strong>Meridian Frame</strong> — <span data-i18n="foot">AI voice agents.</span></p>
+        <p class="links">
+          <a class="link" href="#terms" data-open data-i18n="ft_terms">Terms</a>
+          <a class="link" href="#privacy" data-open data-i18n="ft_priv">Privacy</a>
+          <a class="link" href="#refund" data-open data-i18n="ft_ref">Refund &amp; cancellation policy</a>
+          <a class="link" href="/" data-i18n="ft_mf">Meridian Frame</a>
+        </p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      // RAZORPAY: paste your Razorpay payment link here; when set, every Pay button opens it in a new tab.
+      var RAZORPAY_LINK = "";
+
+      var I18N = {
+        kn: {
+          title: "Meridian Voice AI — Meridian Frame ನ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳು", nav_top: "ಮೇಲೆ",
+          nav_sample: "ಮಾದರಿ ಕರೆಗಳು", nav_agents: "ಏಜೆಂಟ್‌ಗಳು", nav_voices: "ಧ್ವನಿಗಳು", nav_industries: "ಉದ್ಯಮಗಳು", nav_how: "ಹೇಗೆ", nav_plans: "ಬೆಲೆ", nav_pay: "ಪಾವತಿ", nav_why: "ಏಕೆ ನಾವು", nav_faq: "ಪ್ರಶ್ನೆಗಳು", nav_demo: "ಡೆಮೊ", nav_policies: "ನೀತಿಗಳು",
+          h_alt: "ಹೊಳೆಯುವ ಧ್ವನಿ ತರಂಗ ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಇರುವ ಸ್ವಾಗತ ಮೇಜು", h_eye: "Meridian Frame ಅವರಿಂದ", h_title: "Meridian Voice AI",
+          h_sub: "ಮಾರಾಟ ಮಾಡುವ, ಬುಕ್ ಮಾಡುವ ಮತ್ತು ದಿನದ 24 ಗಂಟೆ ಕರೆಗಳಿಗೆ ಉತ್ತರಿಸುವ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳು — ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇತರ ಭಾಷೆಗಳಲ್ಲಿ ಪುರುಷ ಮತ್ತು ಮಹಿಳಾ ಧ್ವನಿಗಳು.",
+          b_live: "ಲೈವ್ ಡೆಮೊ ಬುಕ್ ಮಾಡಿ", b_pay: "ಪಾವತಿಸಿ ಆರಂಭಿಸಿ",
+          s0_eye: "ಮಾದರಿ ಕರೆಯನ್ನು ಕೇಳಿ", s0_h: "ಆರಂಭದಿಂದ ಕೊನೆಯವರೆಗೆ ಎರಡು ಕರೆಗಳು: ಒಂದು ಮಾರಾಟ ಮಾಡುತ್ತದೆ, ಇನ್ನೊಂದು ಉತ್ತರಿಸುತ್ತದೆ.", s0_sub: "ಮಾದರಿ ಡೆಮೊ — ಲೈವ್ ಡೆಮೊದಲ್ಲಿ ನಮ್ಮ ನಿಜವಾದ AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.",
+          ca_h: "ಹೊರಹೋಗುವ ಮಾರಾಟ ಕರೆ", ca_m: "ರಿಯಲ್ ಎಸ್ಟೇಟ್ ಸಂಸ್ಥೆಯ ಮಹಿಳಾ AI ಏಜೆಂಟ್ ಪ್ರಿಯಾ, 2BHK ಸೈಟ್ ಭೇಟಿಗಾಗಿ ಗ್ರಾಹಕರಿಗೆ ಕರೆ ಮಾಡುತ್ತಾರೆ.",
+          cb_h: "ಒಳಬರುವ ಕರೆ — ರಿಸೆಪ್ಷನಿಸ್ಟ್", cb_m: "ಪುರುಷ AI ಏಜೆಂಟ್ ಅರ್ಜುನ್ ವೈದ್ಯರ ಕ್ಲಿನಿಕ್‌ನ ಕರೆಗೆ ಉತ್ತರಿಸಿ, ಕರೆ ಮಾಡಿದವರ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡುತ್ತಾರೆ.",
+          play: "ಪ್ಲೇ", pause: "ವಿರಾಮ", stop: "ನಿಲ್ಲಿಸಿ", resume: "ಮುಂದುವರಿಸಿ",
+          st_playing: "ಪ್ಲೇ ಆಗುತ್ತಿದೆ…", st_paused: "ವಿರಾಮ — ಮುಂದುವರಿಸಲು ಪ್ಲೇ ಒತ್ತಿ.", st_stopped: "ನಿಲ್ಲಿಸಲಾಗಿದೆ.", st_idle: "ಕರೆ ಆರಂಭಿಸಲು ಪ್ಲೇ ಒತ್ತಿ.", st_done: "ಕರೆ ಮುಗಿದಿದೆ.",
+          calls_note: "AI ಧ್ವನಿಗಳೊಂದಿಗಿನ ಮಾದರಿ ಕರೆಗಳು. ಹೆಸರುಗಳು ಮತ್ತು ವ್ಯವಹಾರಗಳು ಕಾಲ್ಪನಿಕ.", st_error: "ಆಡಿಯೊ ಪ್ಲೇ ಆಗಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          s1_eye: "ನಮ್ಮ ಏಜೆಂಟ್‌ಗಳು ಏನು ಮಾಡುತ್ತಾರೆ", s1_h: "ನಾಲ್ಕು ಏಜೆಂಟ್‌ಗಳು, ನಿಮ್ಮ ವ್ಯವಹಾರ ಮಾಡುವ ಅಥವಾ ಸ್ವೀಕರಿಸುವ ಪ್ರತಿಯೊಂದು ಕರೆಗೆ.",
+          c1_h: "ಹೊರಹೋಗುವ ಮಾರಾಟ ಮತ್ತು ಬಾಡಿಗೆ ಕರೆಗಳು", c1_1: "ಲೀಡ್ ಕರೆಗಳು", c1_2: "ಫಾಲೋ-ಅಪ್‌ಗಳು", c1_3: "ಆಫರ್‌ಗಳು ಮತ್ತು ಪ್ರಚಾರಗಳು", c1_4: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನಿಗದಿ", c1_5: "ಪಾವತಿ ಜ್ಞಾಪನೆಗಳು", mf: "ಪುರುಷ ಅಥವಾ ಮಹಿಳಾ ಧ್ವನಿ",
+          c2_h: "ಒಳಬರುವ ಕರೆಗಳಿಗೆ ಉತ್ತರ", c2_1: "ಪ್ರತಿ ಕರೆಗೆ ಉತ್ತರಿಸುತ್ತದೆ", c2_2: "ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ", c2_3: "ಆರ್ಡರ್ ಮತ್ತು ಬುಕಿಂಗ್ ಸ್ವೀಕಾರ", c2_4: "ಮನುಷ್ಯರಿಗೆ ಕರೆ ವರ್ಗಾವಣೆ",
+          c3_h: "AI ರಿಸೆಪ್ಷನಿಸ್ಟ್", c3_1: "ಕರೆ ಮಾಡಿದವರನ್ನು ಸ್ವಾಗತಿಸುತ್ತದೆ", c3_2: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡುತ್ತದೆ", c3_3: "ಕರೆಗಳನ್ನು ಸರಿಯಾದವರಿಗೆ ಕಳುಹಿಸುತ್ತದೆ", c3_4: "ಸಂದೇಶಗಳನ್ನು ಪಡೆಯುತ್ತದೆ",
+          c4_h: "AI ಕಾರ್ಯದರ್ಶಿ", c4_1: "ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್ ನಿರ್ವಹಣೆ", c4_2: "ಜ್ಞಾಪನೆಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ", c4_3: "ಕರೆಗಳ ಸಾರಾಂಶ", c4_4: "WhatsApp, SMS ಮತ್ತು ಇಮೇಲ್ ಫಾಲೋ-ಅಪ್", c4_5: "CRM ಅಪ್‌ಡೇಟ್‌ಗಳು",
+          s2_eye: "ಧ್ವನಿ ಆಯ್ಕೆಮಾಡಿ", s2_h: "ನಿಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ಗೆ ಹೊಂದುವ ಶೈಲಿಯಲ್ಲಿ ಪುರುಷ ಅಥವಾ ಮಹಿಳಾ ಏಜೆಂಟ್ ಆಯ್ಕೆಮಾಡಿ.",
+          v1_h: "ಪುರುಷ ಏಜೆಂಟ್", v1_p: "ಮಾರಾಟ, ಬೆಂಬಲ ಮತ್ತು ಸ್ವಾಗತಕ್ಕಾಗಿ ಆತ್ಮವಿಶ್ವಾಸದ ಪುರುಷ ಧ್ವನಿ.", t1: "ಆತ್ಮೀಯ", t2: "ವೃತ್ತಿಪರ", t3: "ಉತ್ಸಾಹಭರಿತ",
+          v2_h: "ಮಹಿಳಾ ಏಜೆಂಟ್", v2_p: "ಮಾರಾಟ, ಬೆಂಬಲ ಮತ್ತು ಸ್ವಾಗತಕ್ಕಾಗಿ ಸ್ಪಷ್ಟ ಮಹಿಳಾ ಧ್ವನಿ.",
+          v_note: "ಪ್ರತಿ ಏಜೆಂಟ್ ಬಹುಭಾಷಾ — ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇನ್ನಷ್ಟು — ಮತ್ತು ನಿಮ್ಮ ವ್ಯವಹಾರಕ್ಕಾಗಿ ಬರೆದ ಸ್ಕ್ರಿಪ್ಟ್ ಹಾಗೂ ವಿಶೇಷ ಹೆಸರನ್ನು ಹೊಂದಿರುತ್ತದೆ.",
+          s3_eye: "ಉದ್ಯಮಗಳು", s3_h: "ಕರೆಗಳ ಮೇಲೆ ನಡೆಯುವ ಪ್ರತಿಯೊಂದು ವ್ಯವಹಾರಕ್ಕಾಗಿ.",
+          i1: "ವಕೀಲರ ಕಚೇರಿಗಳು", e1: "ಕ್ಲೈಂಟ್ ಮಾಹಿತಿ ಸಂಗ್ರಹ, ವಿಚಾರಣೆ ದಿನಾಂಕ ಜ್ಞಾಪನೆ", i2: "ರಿಯಲ್ ಎಸ್ಟೇಟ್ ಕಚೇರಿಗಳು", e2: "ಲೀಡ್ ಕರೆಗಳು, ಸೈಟ್ ಭೇಟಿ ಬುಕಿಂಗ್",
+          i3: "ಟ್ರೇಡಿಂಗ್ ಕಂಪನಿಗಳು", e3: "ಆರ್ಡರ್ ಫಾಲೋ-ಅಪ್, ಪೂರೈಕೆದಾರರ ಕರೆಗಳು", i4: "ವೈದ್ಯರ ಕ್ಲಿನಿಕ್‌ಗಳು", e4: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು, ಜ್ಞಾಪನೆಗಳು",
+          i5: "ಪ್ರಯೋಗಾಲಯಗಳು", e5: "ಪರೀಕ್ಷೆ ಬುಕಿಂಗ್, ವರದಿ ಸಿದ್ಧ ಕರೆಗಳು", i6: "ಮೆಡಿಕಲ್ ಶಾಪ್‌ಗಳು ಮತ್ತು ಫಾರ್ಮಸಿಗಳು", e6: "ಔಷಧಿ ಮರುಪೂರಣ ಜ್ಞಾಪನೆ, ಆರ್ಡರ್ ಸ್ವೀಕಾರ",
+          i7: "ನರ್ಸಿಂಗ್ ಹೋಮ್‌ಗಳು", e7: "ಕುಟುಂಬಕ್ಕೆ ಮಾಹಿತಿ, ಭೇಟಿ ಸಮಯ ನಿಗದಿ",
+          o1: "ಆಸ್ಪತ್ರೆಗಳು", o2: "ರೆಸ್ಟೋರೆಂಟ್ ಮತ್ತು ಹೋಟೆಲ್‌ಗಳು", o3: "ಚಿಲ್ಲರೆ ಮತ್ತು ಇ-ಕಾಮರ್ಸ್", o4: "ಶಿಕ್ಷಣ ಮತ್ತು ಕೋಚಿಂಗ್", o5: "ಬ್ಯಾಂಕಿಂಗ್, ವಿಮೆ ಮತ್ತು ಹಣಕಾಸು", o6: "ಆಟೋಮೊಬೈಲ್", o7: "ಸಲೂನ್ ಮತ್ತು ಸ್ಪಾ", o8: "ಲಾಜಿಸ್ಟಿಕ್ಸ್", o9: "ವೃತ್ತಿಪರ ಸೇವೆಗಳು", o10: "ಪ್ರವಾಸ", o11: "ಸರ್ಕಾರ ಮತ್ತು ಎನ್‌ಜಿಒಗಳು", i_more: "ಮತ್ತು ಇನ್ನೂ ಹಲವು",
+          s4_eye: "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ", s4_h: "ಡೆಮೊದಿಂದ ಲೈವ್ ಕರೆಗಳವರೆಗೆ ನಾಲ್ಕು ಹಂತಗಳು.",
+          st1_h: "ಲೈವ್ ಡೆಮೊ ಕರೆ", st1_p: "ನಿಜವಾದ ಕರೆಯಲ್ಲಿ ಏಜೆಂಟ್ ಅನ್ನು ಕೇಳಿ ಮತ್ತು ನಿಮ್ಮ ಅಗತ್ಯ ತಿಳಿಸಿ.",
+          st2_h: "ನಿಮ್ಮ ವ್ಯವಹಾರ ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್‌ಗೆ ಏಜೆಂಟ್ ತರಬೇತಿ", st2_p: "ನಿಮ್ಮ ಉತ್ಪನ್ನಗಳು, ಬೆಲೆಗಳು, ಪ್ರಶ್ನೋತ್ತರಗಳು ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್, ನಿಮ್ಮ ಭಾಷೆಗಳಲ್ಲಿ.",
+          st3_h: "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ ಜೋಡಿಸಿ", st3_p: "ನಿಮ್ಮ ಈಗಿನ ವ್ಯವಹಾರ ಸಂಖ್ಯೆ ಅಥವಾ ಹೊಸ ಸಂಖ್ಯೆ ಬಳಸಿ.",
+          st4_h: "ಲೈವ್ ಆಗಿ", st4_p: "ವರದಿಗಳು ಮತ್ತು ಕರೆ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳೊಂದಿಗೆ ಪ್ರತಿ ಕರೆಯನ್ನು ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ನೋಡಿ.",
+          s5_eye: "ಬೆಲೆ · ಖರೀದಿ ಅಥವಾ ಬಾಡಿಗೆ", s5_h: "ನಿಮ್ಮ ಲೈವ್ ಡೆಮೊ ನಂತರ ಬೆಲೆಯನ್ನು ವೈಯಕ್ತಿಕವಾಗಿ ಚರ್ಚಿಸಲಾಗುತ್ತದೆ.",
+          custom: "<strong>ಪ್ರತಿ ವ್ಯವಹಾರಕ್ಕೂ ವಿಶೇಷ ಬೆಲೆ:</strong> ಇದು ನಿಮ್ಮ ವ್ಯವಹಾರ, ಅದರ ಸ್ವರೂಪ ಮತ್ತು ಏಜೆಂಟ್‌ಗಳಿಂದ ನಿಮಗೆ ಬೇಕಾದ ಕೆಲಸವನ್ನು ಅವಲಂಬಿಸಿದೆ — ಮಾರಾಟ ಕರೆಗಳು, ಕರೆಗಳಿಗೆ ಉತ್ತರ, ಅಥವಾ ಕಾರ್ಯದರ್ಶಿ/ರಿಸೆಪ್ಷನಿಸ್ಟ್ ಆಗಿ ಕಚೇರಿ ಕೆಲಸ. ಲೈವ್ ಡೆಮೊ ನಂತರ ನಾವು ಅದನ್ನು ನಿಮಗೆ ತಕ್ಕಂತೆ ರೂಪಿಸುತ್ತೇವೆ.",
+          p1_h: "ಬಾಡಿಗೆ — ಸ್ಟಾರ್ಟರ್", p1_p: "ಒಂದು ಏಜೆಂಟ್, ಮಾಸಿಕ ಬಿಲ್.", p2_h: "ಬಾಡಿಗೆ — ಬಿಸಿನೆಸ್", p2_p: "ಹಲವು ಏಜೆಂಟ್‌ಗಳು, ಒಳಬರುವ ಮತ್ತು ಹೊರಹೋಗುವ ಕರೆಗಳು, ಮಾಸಿಕ ಬಿಲ್.",
+          p3_h: "ಖರೀದಿ — ನಿಮ್ಮದೇ ಏಜೆಂಟ್", p3_p: "ಒಮ್ಮೆ ಸೆಟಪ್, ಶಾಶ್ವತವಾಗಿ ನಿಮ್ಮದು, ಐಚ್ಛಿಕ ಬೆಂಬಲದೊಂದಿಗೆ.",
+          cta: "ಆಸಕ್ತಿ ಇದೆಯೇ? <strong>ಲೈವ್ ಡೆಮೊ ಬುಕ್ ಮಾಡಿ</strong> — ನಿಮ್ಮ ವ್ಯವಹಾರದಲ್ಲಿ ಏಜೆಂಟ್ ಕೆಲಸ ಮಾಡುವುದನ್ನು ತೋರಿಸಿ, ನಂತರ ಬೆಲೆಯನ್ನು ವೈಯಕ್ತಿಕವಾಗಿ ತಿಳಿಸುತ್ತೇವೆ.",
+          pay_note: "“ಪಾವತಿಸಿ ಆರಂಭಿಸಿ” ಈಗಾಗಲೇ ಬೆಲೆ ಒಪ್ಪಿಕೊಂಡ ಗ್ರಾಹಕರಿಗಾಗಿ.",
+          s6_eye: "ಪಾವತಿ", s6_h: "ಸುರಕ್ಷಿತವಾಗಿ ಪಾವತಿಸಿ", s6_sub: "Razorpay ಮೂಲಕ UPI, ಕಾರ್ಡ್, ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಅಥವಾ ವ್ಯಾಲೆಟ್‌ನಲ್ಲಿ ಪಾವತಿಸಿ.", rz: "Razorpay ಮೂಲಕ ಸುರಕ್ಷಿತ ಪಾವತಿ — UPI, ಕಾರ್ಡ್, ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್", gst: "ಕೇಳಿದರೆ GST ಸಹಿತ ಇನ್‌ವಾಯ್ಸ್.",
+          s7_eye: "ಏಕೆ Meridian Voice AI", s7_h: "ಸಿಬ್ಬಂದಿ ವೆಚ್ಚದ ಒಂದು ಭಾಗದಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಕರೆಗೂ ಉತ್ತರ.",
+          w1_h: "24/7", w1_p: "ನಿಮ್ಮ ಏಜೆಂಟ್ ನಿದ್ರಿಸುವುದಿಲ್ಲ, ರಜೆ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ, ಕರೆ ಮಾಡಿದವರನ್ನು ಕಾಯಿಸುವುದಿಲ್ಲ.", w2_h: "ಯಾವುದೇ ಕರೆ ತಪ್ಪುವುದಿಲ್ಲ", w2_p: "ಒಂದೇ ಬಾರಿಗೆ ಹಲವು ಕರೆಗಳು ಬಂದರೂ ಪ್ರತಿಯೊಂದಕ್ಕೂ ಉತ್ತರ.",
+          w3_h: "ಕಡಿಮೆ ಸಿಬ್ಬಂದಿ ವೆಚ್ಚ", w3_p: "ಹೆಚ್ಚು ಜನರನ್ನು ನೇಮಿಸದೆ ಹೆಚ್ಚು ಕರೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ.", w4_h: "ಮನುಷ್ಯರಿಗೆ ಹಸ್ತಾಂತರ", w4_p: "ಕರೆ ಮಾಡಿದವರಿಗೆ ವ್ಯಕ್ತಿ ಬೇಕಾದಾಗ ಕರೆಯನ್ನು ನಿಮ್ಮ ಸಿಬ್ಬಂದಿಗೆ ವರ್ಗಾಯಿಸುತ್ತದೆ.",
+          w5_h: "ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಪಠ್ಯ", w5_p: "ಪ್ರತಿ ಕರೆ ರೆಕಾರ್ಡ್ ಆಗಿ ಬರಹರೂಪದಲ್ಲಿರುತ್ತದೆ, ಯಾವುದೇ ಸಂಭಾಷಣೆಯನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.", w6_h: "ಡೇಟಾ ಗೌಪ್ಯತೆ", w6_p: "ನಿಮ್ಮ ಕರೆ ಡೇಟಾ ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ ಮತ್ತು ನಿಮ್ಮ ವ್ಯವಹಾರಕ್ಕೆ ಮಾತ್ರ ಬಳಕೆಯಾಗುತ್ತದೆ.",
+          s8_eye: "ಪ್ರಶ್ನೆಗಳು", s8_h: "ವ್ಯಾಪಾರ ಮಾಲೀಕರು ನಮ್ಮನ್ನು ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು.",
+          q1: "ಇದು AI ಎಂದು ಕರೆ ಮಾಡಿದವರಿಗೆ ಗೊತ್ತಾಗುತ್ತದೆಯೇ?", a1: "ಏಜೆಂಟ್ ಸಹಜವಾಗಿ ಮಾತನಾಡುತ್ತದೆ, ಆದರೆ ಅವರು AI ಸಹಾಯಕರೊಂದಿಗೆ ಮಾತನಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ತಿಳಿಸಲು ನಾವು ಶಿಫಾರಸು ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಸ್ಥಳೀಯ ನಿಯಮಗಳನ್ನು ಪಾಲಿಸುತ್ತೇವೆ.",
+          q2: "ಯಾವ ಭಾಷೆಗಳು?", a2: "ಇಂಗ್ಲಿಷ್, ಕನ್ನಡ, ಹಿಂದಿ ಮತ್ತು ಇನ್ನಷ್ಟು. ನಿಮ್ಮ ಗ್ರಾಹಕರು ಮಾತನಾಡುವ ಭಾಷೆಗಳನ್ನು ತಿಳಿಸಿ, ನಾವು ಏಜೆಂಟ್ ಅನ್ನು ಅದಕ್ಕೆ ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ.",
+          q3: "ನನ್ನ ಸಿಬ್ಬಂದಿಗೆ ಕರೆ ವರ್ಗಾಯಿಸಬಹುದೇ?", a3: "ಹೌದು. ಕರೆ ಮಾಡಿದವರು ಕೇಳಿದಾಗ ಅಥವಾ ಸಂಭಾಷಣೆಗೆ ಅಗತ್ಯವಿದ್ದಾಗ ಏಜೆಂಟ್ ಕರೆಯನ್ನು ನಿಮ್ಮ ತಂಡದ ವ್ಯಕ್ತಿಗೆ ವರ್ಗಾಯಿಸುತ್ತದೆ.",
+          q4: "ನನ್ನ ಈಗಿನ ಸಂಖ್ಯೆಯನ್ನೇ ಬಳಸಬಹುದೇ?", a4: "ಹೌದು, ಏಜೆಂಟ್ ಅನ್ನು ನಿಮ್ಮ ಈಗಿನ ವ್ಯವಹಾರ ಸಂಖ್ಯೆಗೆ ಜೋಡಿಸುತ್ತೇವೆ, ಅಥವಾ ಹೊಸ ಸಂಖ್ಯೆ ಒದಗಿಸುತ್ತೇವೆ.",
+          q5: "ಖರೀದಿ ಮತ್ತು ಬಾಡಿಗೆಯ ವ್ಯತ್ಯಾಸವೇನು?", a5: "ಬಾಡಿಗೆ ಮಾಸಿಕ ಯೋಜನೆ. ಖರೀದಿ ಒಮ್ಮೆಯ ಸೆಟಪ್: ಏಜೆಂಟ್ ಶಾಶ್ವತವಾಗಿ ನಿಮ್ಮದು, ಐಚ್ಛಿಕ ಬೆಂಬಲದೊಂದಿಗೆ.",
+          q6: "ಎಷ್ಟು ಬೇಗ ಲೈವ್ ಆಗಬಹುದು?", a6: "ಸಾಮಾನ್ಯವಾಗಿ ಡೆಮೊ ನಂತರ ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ.",
+          s9_eye: "ಲೈವ್ ಡೆಮೊ ಬುಕ್ ಮಾಡಿ", s9_h: "ನಿಮ್ಮದೇ AI ಏಜೆಂಟ್ ಅನ್ನು ಲೈವ್ ಕರೆಯಲ್ಲಿ ಕೇಳಿ.", s9_sub: "ಇದನ್ನು ಭರ್ತಿ ಮಾಡಿ, ನಿಮ್ಮ ಡೆಮೊ ನಿಗದಿಪಡಿಸಲು ನಾವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.",
+          f_name: "ಹೆಸರು", f_biz: "ವ್ಯವಹಾರದ ಹೆಸರು", f_phone: "ಫೋನ್", f_email: "ಇಮೇಲ್", f_ind: "ಉದ್ಯಮ", other: "ಇತರೆ", f_need: "ನಿಮಗೆ ಬೇಕಾದದ್ದು",
+          n1: "ಹೊರಹೋಗುವ ಮಾರಾಟ", n2: "ಒಳಬರುವ ಕರೆ ಉತ್ತರ", n3: "ರಿಸೆಪ್ಷನಿಸ್ಟ್", n4: "ಕಾರ್ಯದರ್ಶಿ", f_voice: "ಆದ್ಯತೆಯ ಧ್ವನಿ", vm: "ಪುರುಷ", vf: "ಮಹಿಳೆ",
+          f_lang: "ಕರೆಯ ಭಾಷೆ", l_en: "ಇಂಗ್ಲಿಷ್", l_kn: "ಕನ್ನಡ", l_hi: "ಹಿಂದಿ", f_msg: "ಸಂದೇಶ", f_submit: "ಡೆಮೊ ವಿನಂತಿಸಿ",
+          f_thanks: "ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ, ನಿಮ್ಮ ಡೆಮೊ ನಿಗದಿಪಡಿಸಲು ನಾವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.",
+          f_sending: "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…", f_error: "ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          s10_eye: "ನೀತಿಗಳು", s10_h: "ನಿಯಮಗಳು, ಗೌಪ್ಯತೆ ಮತ್ತು ಮರುಪಾವತಿ.", ft_terms: "ನಿಯಮಗಳು", ft_priv: "ಗೌಪ್ಯತೆ", ft_ref: "ಮರುಪಾವತಿ ಮತ್ತು ರದ್ದತಿ ನೀತಿ",
+          pol_t: "Meridian Voice AI, Meridian Frame ನ ಸೇವೆ. ಕೆಲಸ ಆರಂಭಿಸುವ ಮೊದಲು ಯೋಜನೆ, ವ್ಯಾಪ್ತಿ ಮತ್ತು ಬೆಲೆಯನ್ನು ನಿಮ್ಮೊಂದಿಗೆ ಒಪ್ಪಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ನೀವು ನೀಡುವ ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಕರೆ ಪಟ್ಟಿಗಳಿಗೆ ಹಾಗೂ ಸ್ಥಳೀಯ ಕರೆ ಮತ್ತು ಒಪ್ಪಿಗೆ ನಿಯಮಗಳ ಪಾಲನೆಗೆ ನೀವೇ ಜವಾಬ್ದಾರರು. ದುರುಪಯೋಗ ಅಥವಾ ಪಾವತಿಸದ ಇನ್‌ವಾಯ್ಸ್‌ಗಳ ಸಂದರ್ಭದಲ್ಲಿ ನಾವು ಸೇವೆಯನ್ನು ತಡೆಹಿಡಿಯಬಹುದು.",
+          pol_p: "ನೀವು ಕಳುಹಿಸುವ ವಿವರಗಳನ್ನು (ಹೆಸರು, ವ್ಯವಹಾರ, ಫೋನ್) ಮತ್ತು ನಿಮ್ಮ ಏಜೆಂಟ್ ರಚಿಸುವ ಕರೆ ರೆಕಾರ್ಡಿಂಗ್ ಹಾಗೂ ಪಠ್ಯಗಳನ್ನು ನಾವು ಸಂಗ್ರಹಿಸುತ್ತೇವೆ. ಅವುಗಳನ್ನು ನಿಮ್ಮ ಸೇವೆಯನ್ನು ಒದಗಿಸಲು ಮತ್ತು ಸುಧಾರಿಸಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ, ಎಂದಿಗೂ ಮಾರುವುದಿಲ್ಲ, ಮತ್ತು ಕೇಳಿದರೆ ಅಳಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಡೇಟಾ ಕುರಿತು ಮೇಲಿನ ಫಾರ್ಮ್ ಮೂಲಕ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+          pol_r: "ಬಾಡಿಗೆ ಯೋಜನೆಗಳಿಗೆ ಮಾಸಿಕ ಬಿಲ್ ಆಗುತ್ತದೆ ಮತ್ತು ಮುಂದಿನ ಬಿಲ್ ದಿನಾಂಕದ ಮೊದಲು ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಬಹುದು; ಈಗಾಗಲೇ ಪಾವತಿಸಿದ ತಿಂಗಳ ಹಣ ಮರುಪಾವತಿಯಾಗುವುದಿಲ್ಲ. ಖರೀದಿಸಿದ ಏಜೆಂಟ್‌ನ ಸೆಟಪ್ ಶುಲ್ಕವನ್ನು ತರಬೇತಿ ಆರಂಭವಾಗುವ ಮೊದಲು ರದ್ದುಗೊಳಿಸಿದರೆ ಪೂರ್ತಿ ಮರುಪಾವತಿಸಲಾಗುತ್ತದೆ, ಏಜೆಂಟ್ ಹಸ್ತಾಂತರವಾದ ನಂತರ ಮರುಪಾವತಿ ಇಲ್ಲ. ಅನುಮೋದಿತ ಮರುಪಾವತಿಗಳು 5–7 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಮೂಲ ಪಾವತಿ ವಿಧಾನಕ್ಕೆ ಮರಳುತ್ತವೆ.",
+          foot: "AI ಧ್ವನಿ ಏಜೆಂಟ್‌ಗಳು.", ft_mf: "Meridian Frame"
+        },
+        hi: {
+          title: "Meridian Voice AI — Meridian Frame के AI वॉइस एजेंट", nav_top: "ऊपर",
+          nav_sample: "सैंपल कॉल", nav_agents: "एजेंट", nav_voices: "आवाज़ें", nav_industries: "उद्योग", nav_how: "कैसे", nav_plans: "कीमत", nav_pay: "भुगतान", nav_why: "हम क्यों", nav_faq: "सवाल", nav_demo: "डेमो", nav_policies: "नीतियाँ",
+          h_alt: "चमकती आवाज़ की तरंग और हेडसेट वाली रिसेप्शन डेस्क", h_eye: "Meridian Frame द्वारा", h_title: "Meridian Voice AI",
+          h_sub: "AI वॉइस एजेंट जो बेचते हैं, बुकिंग करते हैं और 24/7 कॉल का जवाब देते हैं — अंग्रेज़ी, कन्नड़, हिंदी और अन्य भाषाओं में पुरुष और महिला आवाज़ें।",
+          b_live: "लाइव डेमो बुक करें", b_pay: "भुगतान करें और शुरू करें",
+          s0_eye: "सैंपल कॉल सुनें", s0_h: "शुरू से आख़िर तक दो कॉल: एक बेचती है, एक जवाब देती है।", s0_sub: "सैंपल डेमो — लाइव डेमो में हमारे असली AI वॉइस एजेंट इस्तेमाल होते हैं।",
+          ca_h: "आउटबाउंड सेल्स कॉल", ca_m: "रियल एस्टेट फ़र्म की महिला AI एजेंट प्रिया, 2BHK साइट विज़िट के लिए एक लीड को कॉल करती हैं।",
+          cb_h: "इनबाउंड रिसेप्शनिस्ट", cb_m: "पुरुष AI एजेंट अर्जुन डॉक्टर के क्लिनिक की कॉल उठाते हैं और कॉलर का अपॉइंटमेंट बुक करते हैं।",
+          play: "चलाएँ", pause: "रोकें", stop: "बंद करें", resume: "जारी रखें",
+          st_playing: "चल रहा है…", st_paused: "रुका हुआ — जारी रखने के लिए चलाएँ दबाएँ।", st_stopped: "बंद किया गया।", st_idle: "कॉल शुरू करने के लिए चलाएँ दबाएँ।", st_done: "कॉल समाप्त।",
+          calls_note: "AI आवाज़ों वाली सैंपल कॉल। नाम और बिज़नेस काल्पनिक हैं।", st_error: "ऑडियो नहीं चल सका — फिर से कोशिश करें।",
+          s1_eye: "हमारे एजेंट क्या करते हैं", s1_h: "चार एजेंट, आपके बिज़नेस की हर आने-जाने वाली कॉल के लिए।",
+          c1_h: "आउटबाउंड सेल्स और रेंटल कॉल", c1_1: "लीड कॉलिंग", c1_2: "फ़ॉलो-अप", c1_3: "ऑफ़र और प्रमोशन", c1_4: "अपॉइंटमेंट तय करना", c1_5: "भुगतान रिमाइंडर", mf: "पुरुष या महिला आवाज़",
+          c2_h: "इनबाउंड कॉल का जवाब", c2_1: "हर कॉल का जवाब", c2_2: "आम सवालों के जवाब", c2_3: "ऑर्डर और बुकिंग लेना", c2_4: "इंसान को कॉल ट्रांसफ़र",
+          c3_h: "AI रिसेप्शनिस्ट", c3_1: "कॉलर का स्वागत", c3_2: "अपॉइंटमेंट बुक करना", c3_3: "कॉल सही व्यक्ति तक पहुँचाना", c3_4: "संदेश लेना",
+          c4_h: "AI सेक्रेटरी", c4_1: "आपका कैलेंडर संभालना", c4_2: "रिमाइंडर भेजना", c4_3: "कॉल का सारांश", c4_4: "WhatsApp, SMS और ईमेल फ़ॉलो-अप", c4_5: "CRM अपडेट",
+          s2_eye: "आवाज़ चुनें", s2_h: "अपने ब्रांड के अनुरूप पुरुष या महिला एजेंट चुनें।",
+          v1_h: "पुरुष एजेंट", v1_p: "सेल्स, सपोर्ट और रिसेप्शन के लिए आत्मविश्वासी पुरुष आवाज़।", t1: "आत्मीय", t2: "प्रोफ़ेशनल", t3: "ऊर्जावान",
+          v2_h: "महिला एजेंट", v2_p: "सेल्स, सपोर्ट और रिसेप्शन के लिए साफ़ महिला आवाज़।",
+          v_note: "हर एजेंट बहुभाषी है — अंग्रेज़ी, कन्नड़, हिंदी और भी — और उसे आपके बिज़नेस के लिए लिखी स्क्रिप्ट और अपना नाम मिलता है।",
+          s3_eye: "उद्योग", s3_h: "हर उस बिज़नेस के लिए जो कॉल पर चलता है।",
+          i1: "वकीलों के दफ़्तर", e1: "क्लाइंट की जानकारी लेना, सुनवाई के रिमाइंडर", i2: "रियल एस्टेट दफ़्तर", e2: "लीड कॉल, साइट विज़िट बुकिंग",
+          i3: "ट्रेडिंग कंपनियाँ", e3: "ऑर्डर फ़ॉलो-अप, सप्लायर कॉल", i4: "डॉक्टरों के क्लिनिक", e4: "अपॉइंटमेंट, रिमाइंडर",
+          i5: "लैबोरेटरी", e5: "टेस्ट बुकिंग, रिपोर्ट तैयार होने की कॉल", i6: "मेडिकल शॉप और फ़ार्मेसी", e6: "दवा रीफ़िल रिमाइंडर, ऑर्डर लेना",
+          i7: "नर्सिंग होम", e7: "परिवार को अपडेट, मुलाक़ात का समय तय करना",
+          o1: "अस्पताल", o2: "रेस्टोरेंट और होटल", o3: "रिटेल और ई-कॉमर्स", o4: "शिक्षा और कोचिंग", o5: "बैंकिंग, बीमा और वित्त", o6: "ऑटोमोबाइल", o7: "सैलून और स्पा", o8: "लॉजिस्टिक्स", o9: "प्रोफ़ेशनल सेवाएँ", o10: "ट्रैवल", o11: "सरकार और एनजीओ", i_more: "और भी बहुत कुछ",
+          s4_eye: "यह कैसे काम करता है", s4_h: "डेमो से लाइव कॉल तक, चार चरणों में।",
+          st1_h: "लाइव डेमो कॉल", st1_p: "असली कॉल पर एजेंट को सुनें और हमें अपनी ज़रूरत बताएँ।",
+          st2_h: "हम एजेंट को आपके बिज़नेस और स्क्रिप्ट पर ट्रेन करते हैं", st2_p: "आपके प्रोडक्ट, कीमतें, आम सवाल और स्क्रिप्ट, आपकी भाषाओं में।",
+          st3_h: "अपना फ़ोन नंबर जोड़ें", st3_p: "अपना मौजूदा बिज़नेस नंबर या नया नंबर इस्तेमाल करें।",
+          st4_h: "लाइव हो जाएँ", st4_p: "रिपोर्ट और कॉल रिकॉर्डिंग के साथ हर कॉल डैशबोर्ड पर देखें।",
+          s5_eye: "कीमत · ख़रीदें या किराए पर लें", s5_h: "कीमत आपके लाइव डेमो के बाद व्यक्तिगत रूप से तय होती है।",
+          custom: "<strong>हर बिज़नेस के लिए कस्टम कीमत:</strong> यह आपके बिज़नेस, उसके स्वरूप और एजेंट से चाहे गए काम पर निर्भर है — सेल्स कॉल, कॉल का जवाब, या सेक्रेटरी/रिसेप्शनिस्ट के रूप में ऑफ़िस का काम। लाइव डेमो के बाद हम इसे आपके हिसाब से तय करते हैं।",
+          p1_h: "किराया — स्टार्टर", p1_p: "एक एजेंट, मासिक बिल।", p2_h: "किराया — बिज़नेस", p2_p: "कई एजेंट, इनबाउंड और आउटबाउंड, मासिक बिल।",
+          p3_h: "ख़रीदें — अपना एजेंट", p3_p: "एक बार सेटअप, हमेशा आपका, वैकल्पिक सपोर्ट के साथ।",
+          cta: "रुचि है? <strong>लाइव डेमो बुक करें</strong> — हम एजेंट को आपके बिज़नेस पर काम करते दिखाएँगे, फिर कीमत व्यक्तिगत रूप से बताएँगे।",
+          pay_note: "“भुगतान करें और शुरू करें” उन ग्राहकों के लिए है जिनकी कीमत पहले से तय हो चुकी है।",
+          s6_eye: "भुगतान", s6_h: "सुरक्षित भुगतान करें", s6_sub: "Razorpay से UPI, कार्ड, नेट बैंकिंग या वॉलेट द्वारा भुगतान करें।", rz: "Razorpay से सुरक्षित भुगतान — UPI, कार्ड, नेट बैंकिंग", gst: "माँगने पर GST सहित इनवॉइस।",
+          s7_eye: "Meridian Voice AI क्यों", s7_h: "स्टाफ़ के ख़र्च के छोटे से हिस्से में हर कॉल का जवाब।",
+          w1_h: "24/7", w1_p: "आपका एजेंट न सोता है, न छुट्टी लेता है, न कॉलर को होल्ड पर रखता है।", w2_h: "कोई कॉल नहीं छूटती", w2_p: "एक साथ कई कॉल आएँ तब भी हर कॉल का जवाब।",
+          w3_h: "स्टाफ़ का कम ख़र्च", w3_p: "ज़्यादा लोग रखे बिना ज़्यादा कॉल संभालें।", w4_h: "इंसान को हैंडऑफ़", w4_p: "कॉलर को व्यक्ति की ज़रूरत हो तो कॉल आपके स्टाफ़ को सौंप देता है।",
+          w5_h: "रिकॉर्डिंग और ट्रांसक्रिप्ट", w5_p: "हर कॉल रिकॉर्ड और लिखित, ताकि आप कोई भी बातचीत जाँच सकें।", w6_h: "डेटा गोपनीयता", w6_p: "आपका कॉल डेटा निजी रहता है और सिर्फ़ आपके बिज़नेस के लिए इस्तेमाल होता है।",
+          s8_eye: "सवाल", s8_h: "बिज़नेस मालिक हमसे जो पूछते हैं।",
+          q1: "क्या कॉलर को पता चलता है कि यह AI है?", a1: "एजेंट स्वाभाविक लगता है, लेकिन हम सलाह देते हैं कि कॉलर को बताया जाए कि वे AI सहायक से बात कर रहे हैं, और हम स्थानीय नियमों का पालन करते हैं।",
+          q2: "कौन-सी भाषाएँ?", a2: "अंग्रेज़ी, कन्नड़, हिंदी और भी। बताइए आपके कॉलर कौन-सी भाषाएँ बोलते हैं, हम एजेंट को उनके लिए तैयार करेंगे।",
+          q3: "क्या यह मेरे स्टाफ़ को कॉल ट्रांसफ़र कर सकता है?", a3: "हाँ। कॉलर के कहने पर या बातचीत की ज़रूरत पर एजेंट कॉल आपकी टीम के किसी व्यक्ति को सौंप देता है।",
+          q4: "क्या मैं अपना मौजूदा नंबर इस्तेमाल कर सकता हूँ?", a4: "हाँ, हम एजेंट को आपके मौजूदा बिज़नेस नंबर से जोड़ते हैं, या नया नंबर देते हैं।",
+          q5: "ख़रीदने और किराए में क्या फ़र्क़ है?", a5: "किराया मासिक प्लान है। ख़रीदना एक बार का सेटअप है: एजेंट हमेशा आपका, वैकल्पिक सपोर्ट के साथ।",
+          q6: "कितनी जल्दी लाइव हो सकते हैं?", a6: "आमतौर पर डेमो के कुछ ही दिनों में।",
+          s9_eye: "लाइव डेमो बुक करें", s9_h: "अपने AI एजेंट को लाइव कॉल पर सुनें।", s9_sub: "यह भरें और आपका डेमो तय करने के लिए हम जल्द ही आपसे संपर्क करेंगे।",
+          f_name: "नाम", f_biz: "बिज़नेस का नाम", f_phone: "फ़ोन", f_email: "ईमेल", f_ind: "उद्योग", other: "अन्य", f_need: "आपको क्या चाहिए",
+          n1: "आउटबाउंड सेल्स", n2: "इनबाउंड कॉल जवाब", n3: "रिसेप्शनिस्ट", n4: "सेक्रेटरी", f_voice: "पसंदीदा आवाज़", vm: "पुरुष", vf: "महिला",
+          f_lang: "कॉल की भाषा", l_en: "अंग्रेज़ी", l_kn: "कन्नड़", l_hi: "हिंदी", f_msg: "संदेश", f_submit: "डेमो का अनुरोध करें",
+          f_thanks: "धन्यवाद। आपका अनुरोध भेज दिया गया है, और आपका डेमो तय करने के लिए हम जल्द ही आपसे संपर्क करेंगे।",
+          f_sending: "भेजा जा रहा है…", f_error: "क्षमा करें, कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+          s10_eye: "नीतियाँ", s10_h: "शर्तें, गोपनीयता और रिफ़ंड।", ft_terms: "शर्तें", ft_priv: "गोपनीयता", ft_ref: "रिफ़ंड और रद्द करने की नीति",
+          pol_t: "Meridian Voice AI, Meridian Frame की सेवा है। काम शुरू होने से पहले प्लान, दायरा और कीमत आपके साथ तय की जाती है। आप जो स्क्रिप्ट, नंबर और कॉलिंग सूचियाँ देते हैं, उनके लिए और स्थानीय कॉलिंग व सहमति नियमों के पालन के लिए आप ज़िम्मेदार हैं। दुरुपयोग या बकाया इनवॉइस की स्थिति में हम सेवा रोक सकते हैं।",
+          pol_p: "हम आपके भेजे विवरण (नाम, बिज़नेस, फ़ोन) और आपके एजेंट द्वारा बनी कॉल रिकॉर्डिंग व ट्रांसक्रिप्ट रखते हैं। इनका इस्तेमाल सिर्फ़ आपकी सेवा देने और सुधारने के लिए होता है, इन्हें कभी बेचा नहीं जाता, और अनुरोध पर हटा दिया जाता है। अपने डेटा के बारे में ऊपर दिए फ़ॉर्म के ज़रिए हमसे संपर्क करें।",
+          pol_r: "किराया प्लान का बिल मासिक होता है और अगली बिलिंग तारीख से पहले कभी भी रद्द किया जा सकता है; जिस महीने का भुगतान हो चुका है वह वापस नहीं होता। ख़रीदे गए एजेंट की सेटअप फ़ीस ट्रेनिंग शुरू होने से पहले रद्द करने पर पूरी वापस होती है, और एजेंट सौंपे जाने के बाद वापस नहीं होती। स्वीकृत रिफ़ंड 5–7 कार्यदिवसों में मूल भुगतान माध्यम में लौटते हैं।",
+          foot: "AI वॉइस एजेंट।", ft_mf: "Meridian Frame"
+        }
+      };
+
+      var CALLS = {
+        a: {
+          spk: { en: ["Priya · AI agent", "Rahul · lead"], kn: ["ಪ್ರಿಯಾ · AI ಏಜೆಂಟ್", "ರಾಹುಲ್ · ಗ್ರಾಹಕ"], hi: ["प्रिया · AI एजेंट", "राहुल · लीड"] },
+          g: ["f", "m"],
+          lines: [
+            [0, { en: "Hello, am I speaking with Mr. Rahul? This is Priya, an AI assistant from Skyline Homes.", kn: "ನಮಸ್ಕಾರ, ನಾನು ರಾಹುಲ್ ಅವರೊಂದಿಗೆ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆಯೇ? ನಾನು ಸ್ಕೈಲೈನ್ ಹೋಮ್ಸ್‌ನ AI ಸಹಾಯಕಿ ಪ್ರಿಯಾ.", hi: "नमस्ते, क्या मेरी बात राहुल जी से हो रही है? मैं स्काईलाइन होम्स से AI सहायक प्रिया बोल रही हूँ।" }],
+            [1, { en: "Yes, this is Rahul. Tell me.", kn: "ಹೌದು, ನಾನು ರಾಹುಲ್. ಹೇಳಿ.", hi: "हाँ, मैं राहुल बोल रहा हूँ। बताइए।" }],
+            [0, { en: "You enquired about a 2BHK in Whitefield. We have ready units near the metro, and I'd like to invite you for a site visit.", kn: "ನೀವು ವೈಟ್‌ಫೀಲ್ಡ್‌ನಲ್ಲಿ 2BHK ಬಗ್ಗೆ ವಿಚಾರಿಸಿದ್ದಿರಿ. ಮೆಟ್ರೋ ಹತ್ತಿರ ಸಿದ್ಧ ಮನೆಗಳಿವೆ, ಸೈಟ್ ಭೇಟಿಗೆ ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸಲು ಬಯಸುತ್ತೇನೆ.", hi: "आपने व्हाइटफ़ील्ड में 2BHK के बारे में पूछा था। मेट्रो के पास तैयार फ़्लैट हैं, और मैं आपको साइट विज़िट के लिए बुलाना चाहती हूँ।" }],
+            [1, { en: "I saw it online, but the price feels a bit high for me.", kn: "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ನೋಡಿದೆ, ಆದರೆ ಬೆಲೆ ನನಗೆ ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಅನ್ನಿಸುತ್ತದೆ.", hi: "मैंने ऑनलाइन देखा था, लेकिन कीमत मुझे थोड़ी ज़्यादा लग रही है।" }],
+            [0, { en: "I understand. This month there's a festive offer with no floor-rise charges, and our home-loan partners can bring your EMI down. Seeing the flat in person helps you judge the value.", kn: "ಅರ್ಥವಾಗುತ್ತದೆ. ಈ ತಿಂಗಳು ಫ್ಲೋರ್-ರೈಸ್ ಶುಲ್ಕವಿಲ್ಲದ ಹಬ್ಬದ ಆಫರ್ ಇದೆ, ಮತ್ತು ನಮ್ಮ ಗೃಹ ಸಾಲ ಪಾಲುದಾರರು ನಿಮ್ಮ EMI ಕಡಿಮೆ ಮಾಡಬಹುದು. ಮನೆಯನ್ನು ನೇರವಾಗಿ ನೋಡಿದರೆ ಅದರ ಮೌಲ್ಯ ತಿಳಿಯುತ್ತದೆ.", hi: "मैं समझती हूँ। इस महीने बिना फ़्लोर-राइज़ चार्ज का त्योहारी ऑफ़र है, और हमारे होम-लोन पार्टनर आपकी EMI कम कर सकते हैं। फ़्लैट ख़ुद देखकर आप उसकी क़ीमत बेहतर समझ पाएँगे।" }],
+            [1, { en: "Okay, that sounds better. When can I visit?", kn: "ಸರಿ, ಅದು ಒಳ್ಳೆಯದು. ಯಾವಾಗ ಬರಬಹುದು?", hi: "ठीक है, यह बेहतर लगता है। मैं कब आ सकता हूँ?" }],
+            [0, { en: "Is this Saturday at 11 am convenient for you?", kn: "ಈ ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ 11 ಗಂಟೆಗೆ ನಿಮಗೆ ಅನುಕೂಲವೇ?", hi: "क्या इस शनिवार सुबह 11 बजे आपके लिए ठीक रहेगा?" }],
+            [1, { en: "Saturday at 11 works for me.", kn: "ಶನಿವಾರ 11 ಗಂಟೆ ಸರಿ.", hi: "शनिवार 11 बजे ठीक है।" }],
+            [0, { en: "Done — your site visit is booked for Saturday at 11 am. You'll get the location on WhatsApp. Thank you, Rahul!", kn: "ಆಯಿತು — ನಿಮ್ಮ ಸೈಟ್ ಭೇಟಿ ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ 11 ಗಂಟೆಗೆ ಬುಕ್ ಆಗಿದೆ. ಸ್ಥಳದ ವಿವರ WhatsApp ನಲ್ಲಿ ಬರುತ್ತದೆ. ಧನ್ಯವಾದಗಳು, ರಾಹುಲ್!", hi: "हो गया — आपकी साइट विज़िट शनिवार सुबह 11 बजे बुक हो गई है। लोकेशन आपको WhatsApp पर मिल जाएगी। धन्यवाद, राहुल जी!" }]
+          ]
+        },
+        b: {
+          spk: { en: ["Arjun · AI receptionist", "Meena · caller"], kn: ["ಅರ್ಜುನ್ · AI ರಿಸೆಪ್ಷನಿಸ್ಟ್", "ಮೀನಾ · ಕರೆ ಮಾಡಿದವರು"], hi: ["अर्जुन · AI रिसेप्शनिस्ट", "मीना · कॉलर"] },
+          g: ["m", "f"],
+          lines: [
+            [0, { en: "Good morning, Sunrise Clinic. This is Arjun, the clinic's AI receptionist. How can I help you?", kn: "ಶುಭೋದಯ, ಸನ್‌ರೈಸ್ ಕ್ಲಿನಿಕ್. ನಾನು ಕ್ಲಿನಿಕ್‌ನ AI ರಿಸೆಪ್ಷನಿಸ್ಟ್ ಅರ್ಜುನ್. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", hi: "सुप्रभात, सनराइज़ क्लिनिक। मैं अर्जुन, क्लिनिक का AI रिसेप्शनिस्ट बोल रहा हूँ। मैं आपकी क्या मदद कर सकता हूँ?" }],
+            [1, { en: "Hi, I'd like to book an appointment with Dr. Rao.", kn: "ನಮಸ್ಕಾರ, ಡಾ. ರಾವ್ ಅವರ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಬೇಕಿತ್ತು.", hi: "नमस्ते, मुझे डॉ. राव के साथ अपॉइंटमेंट बुक करना है।" }],
+            [0, { en: "Certainly. May I have your name, please?", kn: "ಖಂಡಿತ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ತಿಳಿಸುತ್ತೀರಾ?", hi: "ज़रूर। कृपया अपना नाम बताइए।" }],
+            [1, { en: "Meena Sharma.", kn: "ಮೀನಾ ಶರ್ಮಾ.", hi: "मीना शर्मा।" }],
+            [0, { en: "Thank you, Ms. Meena. Dr. Rao has a slot tomorrow at 10:30 am. Shall I book it?", kn: "ಧನ್ಯವಾದಗಳು, ಮೀನಾ ಅವರೇ. ಡಾ. ರಾವ್ ಅವರಿಗೆ ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10:30 ಕ್ಕೆ ಸಮಯವಿದೆ. ಬುಕ್ ಮಾಡಲೇ?", hi: "धन्यवाद, मीना जी। डॉ. राव के पास कल सुबह 10:30 बजे का समय है। क्या मैं बुक कर दूँ?" }],
+            [1, { en: "Yes, please. And what are the clinic timings?", kn: "ಹೌದು, ದಯವಿಟ್ಟು. ಕ್ಲಿನಿಕ್‌ನ ಸಮಯ ಏನು?", hi: "हाँ, कृपया। और क्लिनिक का समय क्या है?" }],
+            [0, { en: "We're open Monday to Saturday, 9 am to 1 pm and 5 pm to 8 pm.", kn: "ಸೋಮವಾರದಿಂದ ಶನಿವಾರ, ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಮಧ್ಯಾಹ್ನ 1 ಮತ್ತು ಸಂಜೆ 5 ರಿಂದ ರಾತ್ರಿ 8 ರವರೆಗೆ ತೆರೆದಿರುತ್ತೇವೆ.", hi: "हम सोमवार से शनिवार, सुबह 9 से दोपहर 1 बजे और शाम 5 से रात 8 बजे तक खुले रहते हैं।" }],
+            [1, { en: "Great, thank you.", kn: "ಸರಿ, ಧನ್ಯವಾದಗಳು.", hi: "बढ़िया, धन्यवाद।" }],
+            [0, { en: "Your appointment with Dr. Rao is booked for tomorrow at 10:30 am. You'll receive a confirmation SMS shortly. Take care!", kn: "ನಾಳೆ ಬೆಳಿಗ್ಗೆ 10:30 ಕ್ಕೆ ಡಾ. ರಾವ್ ಅವರೊಂದಿಗೆ ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಆಗಿದೆ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ದೃಢೀಕರಣ SMS ಬರುತ್ತದೆ. ಕಾಳಜಿ ವಹಿಸಿ!", hi: "कल सुबह 10:30 बजे डॉ. राव के साथ आपका अपॉइंटमेंट बुक हो गया है। आपको जल्द ही कन्फ़र्मेशन SMS मिलेगा। अपना ध्यान रखिए!" }]
+          ]
+        }
+      };
+
+      (function () {
+        var EN = {}, NAV = {};
+        var nodes = [].slice.call(document.querySelectorAll("[data-i18n]"));
+        nodes.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in EN)) EN[k] = el.innerHTML; });
+        [].slice.call(document.querySelectorAll("[data-i18n-alt]")).forEach(function (el) { EN[el.getAttribute("data-i18n-alt")] = el.alt; });
+        [].slice.call(document.querySelectorAll("section[data-nav]")).forEach(function (s) { NAV["nav_" + s.id] = s.getAttribute("data-nav"); });
+        EN.title = document.title; EN.nav_top = "Top";
+        EN.resume = "Resume"; EN.st_playing = "Playing…"; EN.st_paused = "Paused — press Play to resume."; EN.st_stopped = "Stopped.";
+        EN.st_idle = "Press Play to start the call."; EN.st_done = "Call finished.";
+        EN.st_error = "The audio couldn't play — please try again.";
+        var LANG = "en";
+
+        function t(lang, k) { var d = I18N[lang] || {}; return d[k] != null ? d[k] : (EN[k] != null ? EN[k] : NAV[k]); }
+
+        /* ---- sample call players ---- */
+        /* line start times (seconds) per recording, from timings-voiceai.json */
+        var TIMINGS = {
+          a: { en: [0.0, 6.43, 8.97, 16.61, 19.98, 31.72, 34.57, 37.66, 39.91], hi: [0.0, 6.98, 9.29, 17.75, 21.68, 34.28, 37.78, 43.07, 45.37], kn: [0.0, 7.92, 10.1, 19.22, 23.46, 37.07, 39.79, 43.33, 46.55] },
+          b: { en: [0.0, 6.01, 9.39, 11.75, 13.27, 18.08, 21.06, 25.54, 27.24], hi: [0.0, 8.21, 12.55, 15.51, 16.87, 24.85, 27.65, 33.71, 35.44], kn: [0.0, 6.98, 10.98, 14.2, 15.72, 23.1, 26.31, 36.33, 38.34] }
+        };
+
+        var players = [].slice.call(document.querySelectorAll(".x-call")).map(function (el) {
+          var id = el.getAttribute("data-call"), audio = el.querySelector(".x-audio"), srcs = {};
+          [].slice.call(audio.querySelectorAll("source")).forEach(function (s) { srcs[s.getAttribute("data-lang")] = s.getAttribute("src"); });
+          var p = { el: el, id: id, data: CALLS[id], status: "idle", audio: audio, srcs: srcs, lang: null,
+            list: el.querySelector(".x-lines"), note: el.querySelector(".x-call__note"),
+            bPlay: el.querySelector('[data-act="play"]'), bPause: el.querySelector('[data-act="pause"]') };
+          audio.preload = "none";
+          audio.addEventListener("timeupdate", function () { if (p.status === "playing" || p.status === "paused") mark(p, lineAt(p)); });
+          audio.addEventListener("ended", function () { p.status = "done"; mark(p, -1); setNote(p, "st_done"); syncButtons(p); });
+          audio.addEventListener("error", function () { if (p.status !== "playing") return; p.status = "idle"; mark(p, -1); syncButtons(p); setNote(p, "st_error"); });
+          el.querySelector('[data-act="play"]').addEventListener("click", function () { play(p); });
+          el.querySelector('[data-act="pause"]').addEventListener("click", function () { pause(p); });
+          el.querySelector('[data-act="stop"]').addEventListener("click", function () { stop(p, true); });
+          return p;
+        });
+
+        function render(p) {
+          var spk = p.data.spk[LANG] || p.data.spk.en;
+          p.list.innerHTML = "";
+          p.data.lines.forEach(function (ln) {
+            var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+            b.textContent = spk[ln[0]]; s.textContent = ln[1][LANG] || ln[1].en;
+            li.appendChild(b); li.appendChild(s); p.list.appendChild(li);
+          });
+        }
+        function mark(p, i) { [].slice.call(p.list.children).forEach(function (li, j) { li.classList.toggle("is-on", j === i); }); }
+        function setNote(p, k, extra) { p.note.textContent = t(LANG, k) + (extra ? " " + t(LANG, extra) : ""); }
+        function syncButtons(p) {
+          p.bPlay.textContent = t(LANG, p.status === "paused" ? "resume" : "play");
+          p.bPause.setAttribute("aria-pressed", p.status === "paused" ? "true" : "false");
+        }
+        function lineAt(p) {
+          var starts = TIMINGS[p.id][p.lang || LANG], now = p.audio.currentTime || 0, idx = 0;
+          for (var i = 0; i < starts.length; i++) if (starts[i] <= now) idx = i;
+          return idx;
+        }
+        function ensureSrc(p) {
+          if (p.lang === LANG) return;
+          p.lang = LANG;
+          p.audio.src = p.srcs[LANG] || ("voiceai-" + p.id + "-" + LANG + ".mp3");
+        }
+
+        function play(p) {
+          if (p.status === "playing") return;
+          players.forEach(function (o) { if (o !== p) stop(o, false); });
+          ensureSrc(p);
+          if (p.status === "done") { try { p.audio.currentTime = 0; } catch (e) {} }
+          p.status = "playing"; syncButtons(p); setNote(p, "st_playing");
+          mark(p, lineAt(p));
+          var pr = p.audio.play();
+          if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === "AbortError") return; if (p.status !== "playing") return; p.status = "idle"; mark(p, -1); syncButtons(p); setNote(p, "st_error"); });
+        }
+        function pause(p) {
+          if (p.status !== "playing") { setNote(p, p.status === "paused" ? "st_paused" : "st_idle"); return; }
+          p.status = "paused"; syncButtons(p); setNote(p, "st_paused");
+          p.audio.pause();
+        }
+        function stop(p, show) {
+          var was = p.status;
+          p.audio.pause();
+          try { if (p.audio.currentSrc || p.audio.getAttribute("src")) p.audio.currentTime = 0; } catch (e) {}
+          p.status = "idle"; mark(p, -1); syncButtons(p);
+          if (show) setNote(p, was === "playing" || was === "paused" ? "st_stopped" : "st_idle"); else p.note.textContent = "";
+        }
+        function reset(p) {
+          stop(p, false);
+          p.lang = null;
+          p.audio.removeAttribute("src");
+          try { p.audio.load(); } catch (e) {}
+        }
+        players.forEach(render);
+
+        function setLang(lang) {
+          LANG = lang;
+          players.forEach(function (p) { reset(p); render(p); });
+          document.documentElement.lang = lang;
+          nodes.forEach(function (el) { el.innerHTML = t(lang, el.getAttribute("data-i18n")); });
+          [].slice.call(document.querySelectorAll("[data-i18n-alt]")).forEach(function (el) { el.alt = t(lang, el.getAttribute("data-i18n-alt")); });
+          document.title = t(lang, "title");
+          [].slice.call(document.querySelectorAll("a[data-for]")).forEach(function (a) { a.textContent = t(lang, "nav_" + a.getAttribute("data-for")); });
+          [].slice.call(document.querySelectorAll('.foot nav a[href="#top"]')).forEach(function (a) { a.textContent = t(lang, "nav_top"); });
+          [].slice.call(document.querySelectorAll(".x-lang button")).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+        }
+
+        [].slice.call(document.querySelectorAll(".x-lang button")).forEach(function (b) {
+          b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+        });
+
+        [].slice.call(document.querySelectorAll("[data-pay]")).forEach(function (a) {
+          if (RAZORPAY_LINK) { a.href = RAZORPAY_LINK; a.target = "_blank"; a.rel = "noopener"; return; }
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var f = document.getElementById("demo-form");
+            f.scrollIntoView({ behavior: "smooth", block: "start" });
+            var n = f.querySelector('[name="name"]'); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 400);
+          });
+        });
+
+        [].slice.call(document.querySelectorAll("[data-open]")).forEach(function (a) {
+          a.addEventListener("click", function () { var d = document.querySelector(a.getAttribute("href")); if (d) d.open = true; });
+        });
+
+        /* every demo button scrolls smoothly to the form */
+        [].slice.call(document.querySelectorAll('a[href="#demo"]:not([data-pay])')).forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var f = document.getElementById("demo-form");
+            f.scrollIntoView({ behavior: "smooth", block: "start" });
+            var n = f.querySelector('[name="name"]'); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 400);
+          });
+        });
+
+        /* demo request, sent privately through Web3Forms */
+        EN.f_sending = "Sending…";
+        EN.f_error = "Sorry, something went wrong. Please try again.";
+        document.getElementById("demo-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = e.target;
+          var btn = f.querySelector('button[type="submit"]');
+          var status = document.getElementById("demo-thanks");
+          function show(el, key) { el.setAttribute("data-i18n", key); el.innerHTML = t(LANG, key); }
+          var data = {
+            access_key: "9fedab06-5fde-4398-8495-ebed05810a67",
+            subject: "New Voice AI demo request from Meridian website",
+            from_name: "Meridian Voice AI website",
+            botcheck: f.elements.botcheck.checked
+          };
+          ["name", "business", "phone", "industry", "need", "voice", "language", "message"].forEach(function (n) {
+            data[n] = (f.elements[n].value || "").trim();
+          });
+          btn.disabled = true;
+          show(btn, "f_sending");
+          status.hidden = true;
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(data)
+          })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error("send failed"); }); })
+            .then(function () { f.reset(); show(status, "f_thanks"); status.hidden = false; })
+            .catch(function () { show(status, "f_error"); status.hidden = false; })
+            .then(function () { btn.disabled = false; show(btn, "f_submit"); });
+        });
+      })();
+    </script>
+  </body>
+</html>
