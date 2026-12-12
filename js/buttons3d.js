@@ -4,7 +4,7 @@
   "use strict";
   if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var SEL = ".btn, .x-tog, .lang-switch button, .x-lang button, .x-form button[type='submit'], input[type='submit'], .mf-pages a";
+  var SEL = ".btn, .x-tog, .lang-switch button, .x-lang button, .x-form button[type='submit'], input[type='submit'], .mf-pages a, .photo-card__body > .link, .photo-card__link";
   var cur = null, raf = 0, px = 0, py = 0;
   function apply() {
     raf = 0;

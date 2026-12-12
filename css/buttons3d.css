@@ -110,3 +110,50 @@
     transition: box-shadow 0.1s;
   }
 }
+
+/* The full-width "Visit site" capsule on cards (a .link styled by the card kit). */
+.photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link) {
+  --bx: 0deg;
+  --by: 0deg;
+  --bz: 0px;
+  color: var(--mfb-ink);
+  background-color: #f1c866;
+  background-image: var(--mfb-gloss), var(--mfb-flow);
+  background-size: 100% 100%, 300% 100%;
+  background-repeat: no-repeat, repeat;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 -2px 0 rgb(0 0 0 / 0.12),
+    0 4px 0 var(--mfb-side),
+    0 5px 1px rgb(0 0 0 / 0.12),
+    0 12px 22px rgb(30 20 40 / 0.22),
+    0 0 18px rgb(212 175 95 / 0.32);
+  transform: perspective(700px) rotateX(var(--bx)) rotateY(var(--by)) translateY(var(--bz));
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, filter 0.2s ease-out;
+  animation: mfb-flow 7s linear infinite;
+}
+.photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link)::after { color: inherit; opacity: 0.7; }
+.photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link):hover {
+  --bz: -1px;
+  filter: saturate(1.12) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -2px 0 rgb(0 0 0 / 0.12),
+    0 5px 0 var(--mfb-side),
+    0 16px 28px rgb(30 20 40 / 0.26),
+    0 0 26px rgb(186 150 255 / 0.40),
+    0 0 14px rgb(116 224 211 / 0.30);
+}
+.photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link):active {
+  --bz: 4px;
+  transform: perspective(700px) rotateX(var(--bx)) rotateY(var(--by)) translateY(var(--bz));
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18), 0 0 0 var(--mfb-side), 0 2px 6px rgb(30 20 40 / 0.2);
+  transition-duration: 0.06s;
+}
+.photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link):focus-visible { outline: 2px solid #1a1622; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link) { animation: none; transform: none; }
+}
