@@ -1,8 +1,8 @@
 /* Meridian Frame: a hero that looks like it is filming.
-   - The photo slowly pushes in and breathes focus, and drifts against the mouse, a finger or the
-     phone's tilt (parallax).
+   - The photo slowly pushes in and drifts against the mouse, a finger or the
+     phone's tilt (parallax). No blur, haze or light sweep: the photo stays sharp.
    - A viewfinder sits over it: thin frame corners, a blinking red REC dot, a running 24 fps
-     timecode and a "4K · 24fps" label. A soft light sweep crosses the frame now and then.
+     timecode and a "4K · 24fps" label.
    - On the rooftop photo (data-cam="rooftop") the camera itself is lifted onto its own layer and
      pans a little on its tripod, and its red record light blinks.
    - Nothing here takes clicks; the hero's text, buttons, globe or voice orb work as before.
@@ -23,9 +23,6 @@
   img.parentNode.insertBefore(stage, img);
   stage.appendChild(img);
 
-  var flare = doc.createElement("div");
-  flare.className = "mf-cam-flare";
-  flare.setAttribute("aria-hidden", "true");
 
   /* ---------- the rooftop camera on its own layer ---------- */
   var ROOFTOP = {
@@ -53,7 +50,6 @@
     if ("MutationObserver" in window) new MutationObserver(copyTransform).observe(img, { attributes: true, attributeFilter: ["style"] });
     copyTransform();
   }
-  stage.appendChild(flare);
 
   function fitCamera() {
     if (!cam) return;
@@ -76,8 +72,6 @@
     tally.style.left = X(cam.tally[0]).toFixed(1) + "px";
     tally.style.top = Y(cam.tally[1]).toFixed(1) + "px";
     tally.style.setProperty("--d", Math.max(5, dw * 0.0075).toFixed(1) + "px");
-    flare.style.setProperty("--lx", X(cam.lens[0]).toFixed(1) + "px");
-    flare.style.setProperty("--ly", Y(cam.lens[1]).toFixed(1) + "px");
   }
   if (img.complete) fitCamera(); else img.addEventListener("load", fitCamera);
   if ("ResizeObserver" in window) new ResizeObserver(fitCamera).observe(stage);

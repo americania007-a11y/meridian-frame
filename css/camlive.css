@@ -13,15 +13,6 @@
 .mf-cam-stage > .hero__img { z-index: 0; }
 @keyframes mf-cam-push { from { scale: 1.03; } to { scale: 1.11; } }
 
-/* focus breathing: wide screens only, phones keep it light */
-@media (hover: hover) and (pointer: fine) {
-  .mf-cam-stage { animation: mf-cam-push 26s ease-in-out infinite alternate, mf-cam-focus 7.5s ease-in-out infinite; }
-}
-@keyframes mf-cam-focus {
-  0%, 100% { filter: blur(0) contrast(1); }
-  46% { filter: blur(0.9px) contrast(0.97); }
-  58% { filter: blur(0.15px) contrast(1.02); }
-}
 
 /* the camera on its own layer, panning a touch on its tripod */
 .mf-cam-headwrap { position: absolute; inset: 0; z-index: 1; }
@@ -49,25 +40,6 @@
 }
 @keyframes mf-cam-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
 
-/* a soft light sweep across the frame, and a gentle glint on the lens */
-.mf-cam-flare {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at var(--lx, 30%) var(--ly, 33%), rgb(255 226 170 / 0.35), rgb(255 200 120 / 0.08) 3%, transparent 9%),
-    linear-gradient(105deg, transparent 38%, rgb(255 222 160 / 0.20) 47%, rgb(150 230 255 / 0.10) 51%, transparent 60%);
-  background-size: 100% 100%, 260% 100%;
-  background-repeat: no-repeat;
-  background-position: 0 0, 130% 0;
-  animation: mf-cam-sweep 11s ease-in-out infinite, mf-cam-glint 5s ease-in-out infinite;
-}
-@keyframes mf-cam-sweep {
-  0%, 30% { background-position: 0 0, 130% 0; }
-  70%, 100% { background-position: 0 0, -30% 0; }
-}
-@keyframes mf-cam-glint { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 
 /* ---------- viewfinder ---------- */
 .mf-vf {
@@ -139,7 +111,6 @@
 /* reduced motion: a still viewfinder over a still photo */
 .mf-cam-still .mf-cam-stage, .mf-cam-still .mf-cam-stage *, .mf-cam-still .mf-vf * { animation: none !important; }
 .mf-cam-still .mf-cam-stage { scale: 1; }
-.mf-cam-still .mf-cam-flare { background-position: 0 0, 130% 0; }
 @media (max-width: 0px) {
   .mf-cam-stage, .mf-cam-stage *, .mf-vf * { animation: none !important; }
 }

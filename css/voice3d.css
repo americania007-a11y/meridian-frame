@@ -1,10 +1,29 @@
-/* Meridian Voice AI: placement of the 3D voice orb in this page's hero (loaded after mf3d.css).
+/* Meridian Voice AI: placement of the 3D Earth in this page's hero (loaded after mf3d.css).
+   It sits at the top-left, under the camera HUD and above the headline, never over text or buttons.
+   The box itself takes no clicks; only the Earth's canvas does (drag to turn it).
    Changes nothing until js/voice3d.js switches on html.mf3d-on. */
-.mf3d-on .hero > .mf3d--voice { top: clamp(12px, 2vw, 24px); width: min(40%, 440px); }
+.mf3d-on .hero > .mf3d--voice {
+  --mf-earth: clamp(190px, 21vw, 250px);
+  top: 46px; left: clamp(16px, 2.4vw, 32px); right: auto; bottom: auto;
+  width: var(--mf-earth); height: var(--mf-earth);
+  z-index: 1;
+  pointer-events: none;
+}
+.mf3d-on .hero > .mf3d--voice canvas { pointer-events: auto; border-radius: 50%; }
+.mf3d-on .hero > .mf3d--voice .mf3d__hint { bottom: -4px; }
 @media (min-width: 900px) {
-  .mf3d-on .hero:has(> .mf3d--voice) { min-height: clamp(460px, 62vh, 580px); }
-  .mf3d-on .hero:has(> .mf3d--voice) > .hero__copy { max-width: min(40rem, 58%); }
+  .mf3d-on .hero:has(> .mf3d--voice) { min-height: clamp(520px, 66vh, 600px); }
+  .mf3d-on .hero:has(> .mf3d--voice) > .hero__copy { max-width: min(40rem, 58%); padding-top: calc(46px + var(--mf-earth, 250px) + 8px); }
+  .mf3d-on .hero:has(> .mf3d--voice) { --mf-earth: clamp(190px, 21vw, 250px); }
 }
 @media (max-width: 899px) {
-  .mf3d-on .hero > .mf3d--voice { top: auto; width: auto; height: clamp(240px, 62vw, 340px); }
+  .mf3d-on .hero > .mf3d--voice {
+    position: absolute;
+    --mf-earth: clamp(120px, 34vw, 170px);
+    top: 40px; left: 10px; right: auto; bottom: auto; margin: 0;
+    width: var(--mf-earth); height: var(--mf-earth);
+  }
+  .mf3d-on .hero:has(> .mf3d--voice) { --mf-earth: clamp(120px, 34vw, 170px); }
+  .mf3d-on .hero:has(> .mf3d--voice) > .hero__copy { padding-top: calc(40px + var(--mf-earth, 170px) + 6px); }
+  .mf3d-on .hero > .mf3d--voice .mf3d__hint { display: none; }
 }

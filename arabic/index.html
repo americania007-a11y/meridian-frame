@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="../hark.css" />
+    <link rel="stylesheet" href="../hark.css?v=3" />
     <link rel="stylesheet" href="../hark-hero.css" />
     <link rel="stylesheet" href="../hark-cards.css" />
     <link rel="stylesheet" href="../css/mf3d.css" />
@@ -40,8 +40,8 @@
       .x-stack { display: grid; gap: 16px; align-content: start; }
       @media (max-width: 599px) { .x-form { padding: 18px; } }
     </style>
-    <link rel="stylesheet" href="../css/smoke.css?v=2" />
-    <link rel="stylesheet" href="../css/camlive.css?v=2" />
+    <link rel="stylesheet" href="../css/ribbons.css?v=3" />
+    <link rel="stylesheet" href="../css/camlive.css?v=3" />
     <link rel="stylesheet" href="../css/buttons3d.css?v=2" />
   </head>
   <body>
@@ -52,7 +52,7 @@
         <button type="button" data-setlang="ar" aria-pressed="false">العربية</button>
       </div>
       <main class="main">
-        <section class="hero" data-cam="rooftop" data-smoke>
+        <section class="hero" data-cam="rooftop" data-ribbon="sky">
           <img class="hero__img" src="../hero.jpg" alt="A cinema camera on a rooftop overlooking a city at dusk" />
           <div class="mf3d" id="mf3d">
             <span class="mf3d__hint" aria-hidden="true" data-i18n="drag">Drag to turn 360°</span>
@@ -80,7 +80,7 @@
           </div>
           <div class="photo-cards">
             <article class="photo-card" id="consultancy">
-              <div class="photo-card__stage" data-smoke>
+              <div class="photo-card__stage" data-ribbon>
                 <div class="photo-card__photos"><img src="../consulting.jpg" alt="Overseas business consultancy" /></div>
               </div>
               <div class="photo-card__body">
@@ -90,7 +90,7 @@
               </div>
             </article>
             <article class="photo-card" id="production">
-              <div class="photo-card__stage" data-smoke>
+              <div class="photo-card__stage" data-ribbon>
                 <div class="photo-card__photos"><img src="../production.jpg" alt="Digital advertising and production" /></div>
               </div>
               <div class="photo-card__body">
@@ -403,8 +403,8 @@
     </script>
     <script type="module" src="../js/hero3d.js"></script>
     <script src="../js/depth.js" defer></script>
-    <script src="../js/camlive.js?v=2" defer></script>
-    <script src="../js/smoke.js?v=2" defer></script>
+    <script src="../js/camlive.js?v=3" defer></script>
+    <script src="../js/ribbons.js?v=3" defer></script>
     <script src="../js/buttons3d.js?v=2" defer></script>
     <script src="/js/pagelinks.js?v=2" defer></script>
   </body>

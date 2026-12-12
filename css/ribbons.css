@@ -1,0 +1,11 @@
+/* Meridian Frame: floating light ribbons (js/ribbons.js). Crisp lines only: no haze, no tint. */
+.mf-ribbon {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* heroes: the canvas covers the photo exactly (inside camlive's stage when it is there) */
+.hero .mf-ribbon--voice, .hero .mf-ribbon--sky { inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero > .mf-ribbon { z-index: -2; }
+/* cards: js places it over the photo's own box */
+.mf-ribbon--card { z-index: 1; top: 0; left: 0; }

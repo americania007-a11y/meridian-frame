@@ -10,10 +10,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
     />
-    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark.css?v=3" />
     <link rel="stylesheet" href="hark-hero.css" />
     <link rel="stylesheet" href="../css/mf3d.css" />
-    <link rel="stylesheet" href="../css/voice3d.css" />
+    <link rel="stylesheet" href="../css/voice3d.css?v=3" />
     <style>
       .x-lang { justify-self: end; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--fill-tertiary); }
       .x-lang button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-secondary); font: var(--type-label); cursor: pointer; }
@@ -59,8 +59,8 @@
         .x-form { grid-template-columns: 1fr; padding: 18px; }
       }
     </style>
-    <link rel="stylesheet" href="../css/smoke.css?v=2" />
-    <link rel="stylesheet" href="../css/camlive.css?v=2" />
+    <link rel="stylesheet" href="../css/ribbons.css?v=3" />
+    <link rel="stylesheet" href="../css/camlive.css?v=3" />
     <link rel="stylesheet" href="../css/buttons3d.css?v=2" />
   </head>
   <body>
@@ -72,7 +72,7 @@
       </div>
       <header class="nav glass" data-auto></header>
       <main class="main">
-        <section class="hero" data-cam data-smoke>
+        <section class="hero" data-cam data-ribbon="voice">
           <img class="hero__img" src="image-dab625b4.png" alt="A reception desk with a glowing voice waveform and a headset" data-i18n-alt="h_alt" />
           <div class="mf3d mf3d--voice" id="mf3d">
             <span class="mf3d__hint" aria-hidden="true" data-i18n="v3d_hint">Drag to rotate</span>
@@ -799,9 +799,9 @@
         }
       }
     </script>
-    <script type="module" src="../js/voice3d.js"></script>
-    <script src="../js/camlive.js?v=2" defer></script>
-    <script src="../js/smoke.js?v=2" defer></script>
+    <script type="module" src="../js/voice3d.js?v=3"></script>
+    <script src="../js/camlive.js?v=3" defer></script>
+    <script src="../js/ribbons.js?v=3" defer></script>
     <script src="../js/buttons3d.js?v=2" defer></script>
     <script src="/js/pagelinks.js?v=2" defer></script>
   </body>
