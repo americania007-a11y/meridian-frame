@@ -22,6 +22,10 @@
       html[dir="rtl"] .hero__copy, html[dir="rtl"] .head, html[dir="rtl"] .callout { text-align: right; }
       html[dir="rtl"] .hero__copy { margin-left: auto; }
       html[dir="rtl"] .x-form { direction: rtl; }
+      @media (min-width: 900px) {
+        html[dir="rtl"] .hero > .callout { right: auto; left: clamp(16px, 2.4vw, 24px); }
+        html[dir="rtl"] .mf3d-on .hero > .mf3d { right: auto; left: clamp(8px, 2vw, 24px); }
+      }
       .x-form { display: grid; gap: 14px; align-content: start; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
       .x-form h3 { font: var(--type-heading); }
       .x-field { display: grid; gap: 6px; font: var(--type-label); color: var(--text-primary); }
