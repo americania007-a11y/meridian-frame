@@ -43,7 +43,7 @@ if (stage && hero && hasWebGL()) {
 }
 
 function start() {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(max-width: 0px)").matches;
   const small = window.matchMedia("(max-width: 899px)").matches;
   const GOLD = 0xd4af37;
   const clock = new THREE.Clock();

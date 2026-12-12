@@ -13,7 +13,7 @@
   var hero = doc.querySelector(".hero[data-cam]");
   var img = hero && hero.querySelector(".hero__img");
   if (!img) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; /* owner wants motion always on */
   var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
   /* ---------- stage: the photo and its layers move together ---------- */

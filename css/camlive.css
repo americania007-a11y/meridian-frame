@@ -140,6 +140,6 @@
 .mf-cam-still .mf-cam-stage, .mf-cam-still .mf-cam-stage *, .mf-cam-still .mf-vf * { animation: none !important; }
 .mf-cam-still .mf-cam-stage { scale: 1; }
 .mf-cam-still .mf-cam-flare { background-position: 0 0, 130% 0; }
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 0px) {
   .mf-cam-stage, .mf-cam-stage *, .mf-vf * { animation: none !important; }
 }

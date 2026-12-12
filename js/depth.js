@@ -8,7 +8,7 @@
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;
-  if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia || window.matchMedia("(max-width: 0px)").matches) return;
 
   var SELECTOR = ".photo-card, .x-reel, .x-feature, .x-shot, .x-call, .cards > div, .step";
 

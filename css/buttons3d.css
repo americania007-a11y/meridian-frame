@@ -103,7 +103,7 @@
   to { background-position: 0 0, 150% 50%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 0px) {
   :is(.btn, .x-tog, .lang-switch button, .x-lang button, .x-form button[type="submit"], input[type="submit"]) {
     animation: none;
     transform: none;
@@ -154,6 +154,6 @@
   transition-duration: 0.06s;
 }
 .photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link):focus-visible { outline: 2px solid #1a1622; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 0px) {
   .photo-card__body:not(:has(> .btn)) > :is(.link, .photo-card__link) { animation: none; transform: none; }
 }

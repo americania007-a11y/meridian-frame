@@ -2,7 +2,7 @@
 ;(function () {
   'use strict'
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  var reduceMotion = window.matchMedia('(max-width: 0px)')
 
   // A card with one photo stays still; with several, the reader swipes between them, and a tap,
   // Enter or Space shows the next one. The dots follow whichever photo is in view.

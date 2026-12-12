@@ -19,7 +19,7 @@
   var hosts = [].slice.call(doc.querySelectorAll("[data-smoke]"));
   if (!hosts.length) return;
 
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false; /* owner wants motion always on */
   if (reduce) {
     hosts.forEach(function (h) {
       var haze = doc.createElement("div");

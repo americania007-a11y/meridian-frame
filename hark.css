@@ -100,7 +100,7 @@
    page, and a fling past its top would otherwise carry on into that page and drag the frame down. */
 html, body { overscroll-behavior-y: contain; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 0px) { html { scroll-behavior: auto; } }
 
 /* The page background lives on body and html stays transparent, so the browser paints the whole
    canvas, and the band a bounce reveals, in body's color, including a page's own override of it. */

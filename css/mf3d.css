@@ -90,7 +90,7 @@
   background-image: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(212 175 55 / 0.14), transparent 55%);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 0px) {
   .mf3d-on .hero > .mf3d, .mf-reveal, .mf-tilt { transition: none; }
   .mf-reveal { opacity: 1; translate: none; scale: none; }
   .mf-tilt { transform: none; }
