@@ -14,6 +14,8 @@ const hero = stage ? stage.closest(".hero") : null;
 const root = document.documentElement;
 
 // Stills from the "Reels" and "Website samples" sections, cut down to small thumbnails.
+// Pages in a subfolder (e.g. /arabic/) set data-asset-base="../" so the same files resolve.
+const ASSET_BASE = document.documentElement.getAttribute("data-asset-base") || "";
 const FRAMES = [
   "assets/3d/avani-residences.jpg",
   "assets/3d/kaapi-cold-kn-thumb.jpg",
@@ -21,7 +23,7 @@ const FRAMES = [
   "assets/3d/zipp-e1-hi.jpg",
   "assets/3d/poster-home.jpg",
   "assets/3d/sample-taj-restaurant.jpg",
-];
+].map((p) => ASSET_BASE + p);
 
 function hasWebGL() {
   try {

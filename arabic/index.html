@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-asset-base="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Frame · Grow across borders. Tell it on screen.</title>
+    <meta name="description" content="Meridian Frame — international business consulting, digital advertising and AI agents, in English and Arabic. Bengaluru, India." />
+    <meta name="theme-color" content="#161f39" />
+    <link rel="icon" type="image/png" href="../mark_gold.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../hark.css" />
+    <link rel="stylesheet" href="../hark-hero.css" />
+    <link rel="stylesheet" href="../hark-cards.css" />
+    <link rel="stylesheet" href="../css/mf3d.css" />
+    <style>
+      .lang-switch { position: absolute; top: 14px; right: clamp(12px, 3vw, 28px); z-index: 5; display: flex; gap: 6px; }
+      .lang-switch button { min-height: 36px; padding: 0 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      .lang-switch button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Geist", system-ui, sans-serif; }
+      html[dir="rtl"] .hero__copy, html[dir="rtl"] .head, html[dir="rtl"] .callout { text-align: right; }
+      html[dir="rtl"] .hero__copy { margin-left: auto; }
+      html[dir="rtl"] .x-form { direction: rtl; }
+      .x-form { display: grid; gap: 14px; align-content: start; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-form h3 { font: var(--type-heading); }
+      .x-field { display: grid; gap: 6px; font: var(--type-label); color: var(--text-primary); }
+      .x-field input, .x-field select, .x-field textarea { width: 100%; min-height: var(--tap); padding: 10px 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-s); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); }
+      .x-field textarea { resize: vertical; }
+      .x-form .btn { justify-self: start; min-height: var(--tap); padding-inline: 16px; cursor: pointer; }
+      .x-form .btn[disabled] { opacity: 0.6; cursor: progress; }
+      .x-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; display: none; }
+      .x-form__status { margin: 0; font: var(--type-small); color: var(--text-secondary); }
+      .x-form__status:empty { display: none; }
+      .x-stack { display: grid; gap: 16px; align-content: start; }
+      @media (max-width: 599px) { .x-form { padding: 18px; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-setlang="en" aria-pressed="true">English</button>
+        <button type="button" data-setlang="ar" aria-pressed="false">العربية</button>
+      </div>
+      <main class="main">
+        <section class="hero">
+          <img class="hero__img" src="../hero.jpg" alt="A cinema camera on a rooftop overlooking a city at dusk" />
+          <div class="mf3d" id="mf3d">
+            <span class="mf3d__hint" aria-hidden="true" data-i18n="drag">Drag to turn 360°</span>
+          </div>
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-i18n="eyebrow">Meridian Frame · Bengaluru, India</p>
+            <h1 data-i18n="h1">Grow across borders. Tell it on screen.</h1>
+            <p class="hero__sub" data-i18n="sub">One partner for international business consulting, digital advertising and AI agents: films, ad clips, social media and AI that works for your business.</p>
+            <p class="hero__meta" data-i18n="meta">For founders, brands and SMEs · Clients worldwide</p>
+          </div>
+          <aside class="callout" aria-label="Next step">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> <span data-i18n="next">Next step</span></p>
+            <p class="callout__lead" data-i18n="lead"><strong>Book a free consultation.</strong> Tell us about your business and where you want to grow.</p>
+            <div class="links">
+              <a class="btn" href="#contact" data-i18n="cta1">Book a free consultation</a>
+              <a class="btn" href="#services" data-i18n="cta2">See our services</a>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section" id="what" data-nav="What we do">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="what.eyebrow">What we do</p>
+            <h2 data-i18n="what.h2">We help you expand overseas, and tell your story on screen.</h2>
+          </div>
+          <div class="photo-cards">
+            <article class="photo-card" id="consultancy">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos"><img src="../consulting.jpg" alt="Overseas business consultancy" /></div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3 data-i18n="what.c1.h">Overseas Business Consultancy</h3></div>
+                <p class="photo-card__meta" data-i18n="what.c1.meta">Strategy · Setup · Trade · Compliance</p>
+                <p class="photo-card__note" data-i18n="what.c1.note">Market-entry strategy, choosing the right country and partners, company setup guidance, export/import and cross-border trade planning, local compliance and documentation coordination, and go-to-market planning.</p>
+              </div>
+            </article>
+            <article class="photo-card" id="production">
+              <div class="photo-card__stage">
+                <div class="photo-card__photos"><img src="../production.jpg" alt="Digital advertising and production" /></div>
+              </div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3 data-i18n="what.c2.h">Digital Advertising &amp; Production</h3></div>
+                <p class="photo-card__meta" data-i18n="what.c2.meta">Films · Ads · Social · Campaigns</p>
+                <p class="photo-card__note" data-i18n="what.c2.note">Brand films and corporate movies; ad clips for TV, YouTube and OTT; short-form reels for Instagram, YouTube Shorts and Facebook; social media management and content calendars; paid Meta and Google campaigns; scripting, shooting, editing and motion graphics.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="services" data-nav="Services">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="services.eyebrow">Services</p>
+            <h2 data-i18n="services.h2">Seven services, from entry plan to AI agents.</h2>
+          </div>
+          <div class="cards">
+            <div><h3 data-i18n="s1.h">Market Entry Strategy</h3><p data-i18n="s1.p">Research, country selection and a clear entry plan.</p></div>
+            <div><h3 data-i18n="s2.h">Business Setup Support</h3><p data-i18n="s2.p">Guidance on registration, partners and documentation abroad.</p></div>
+            <div><h3 data-i18n="s3.h">Brand Films &amp; Movies</h3><p data-i18n="s3.p">Corporate films, documentaries and story-led brand movies.</p></div>
+            <div><h3 data-i18n="s4.h">Ad Clips &amp; Commercials</h3><p data-i18n="s4.p">15 to 60 second ads for TV, YouTube and OTT.</p></div>
+            <div><h3 data-i18n="s5.h">Social Media Content &amp; Management</h3><p data-i18n="s5.p">Reels, posts, calendars and community handling.</p></div>
+            <div><h3 data-i18n="s6.h">Performance Advertising</h3><p data-i18n="s6.p">Targeted Meta and Google ad campaigns with reporting.</p></div>
+            <div><h3 data-i18n="s7.h">AI Agents</h3><p data-i18n="s7.p">Voice and task AI agents that handle calls, bookings, support and follow-ups.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="why" data-nav="Why us">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="why.eyebrow">Why Meridian Frame</p>
+            <h2 data-i18n="why.h2">Strategy and storytelling, under one roof.</h2>
+          </div>
+          <div class="cards">
+            <div><h3 data-i18n="w1.h">One team</h3><p data-i18n="w1.p">The same people shape your strategy and tell your story.</p></div>
+            <div><h3 data-i18n="w2.h">Made for each market</h3><p data-i18n="w2.p">Content built for each target market and language.</p></div>
+            <div><h3 data-i18n="w3.h">Concept to launch</h3><p data-i18n="w3.p">From the first idea to the live campaign, under one roof.</p></div>
+            <div><h3 data-i18n="w4.h">Clear pricing</h3><p data-i18n="w4.p">Transparent, milestone-based pricing.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="how" data-nav="How we work">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="how.eyebrow">How we work</p>
+            <h2 data-i18n="how.h2">Four steps, starting with a free call.</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow" data-i18n="how.free">Free</p></div>
+              <div><h3 data-i18n="h1.h">Discover</h3><p data-i18n="h1.p">A free call to understand your business and target markets.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p></div>
+              <div><h3 data-i18n="h2.h">Plan</h3><p data-i18n="h2.p">Market strategy plus a content and campaign plan.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p></div>
+              <div><h3 data-i18n="h3.h">Produce</h3><p data-i18n="h3.p">Script, shoot, edit and localise.</p></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p></div>
+              <div><h3 data-i18n="h4.h">Launch &amp; grow</h3><p data-i18n="h4.p">Publish, run ads, report results and refine.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="Contact">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="contact.eyebrow">Contact</p>
+            <h2 data-i18n="contact.h2">Tell us where you want to grow.</h2>
+          </div>
+          <div class="pair">
+            <form class="x-form" id="wa-form">
+              <h3 data-i18n="form.h">Send an enquiry</h3>
+              <label class="x-field"><span data-i18n="form.name">Name</span><input type="text" name="name" autocomplete="name" required /></label>
+              <label class="x-field"><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email" required /></label>
+              <label class="x-field"><span data-i18n="form.phone">Phone (optional)</span><input type="text" name="phone" autocomplete="tel" /></label>
+              <label class="x-field"><span data-i18n="form.service">Service interested in</span>
+                <select name="service">
+                  <option data-i18n="opt.consult">Overseas Business Consultancy</option>
+                  <option data-i18n="opt.films">Brand Films &amp; Movies</option>
+                  <option data-i18n="opt.ads">Ad Clips &amp; Commercials</option>
+                  <option data-i18n="opt.social">Social Media</option>
+                  <option data-i18n="opt.perf">Performance Advertising</option>
+                  <option data-i18n="opt.ai">AI Agents</option>
+                  <option data-i18n="opt.other">Other</option>
+                </select>
+              </label>
+              <label class="x-field"><span data-i18n="form.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+              <input type="checkbox" name="botcheck" class="x-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button class="btn" type="submit" data-i18n="form.send">Send enquiry</button>
+              <p class="x-form__status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="x-stack">
+              <div class="cards">
+                <div><h3 data-i18n="loc.h">Location</h3><p data-i18n="loc.p">Bengaluru, Karnataka, India. Working with clients worldwide.</p></div>
+              </div>
+              <aside class="callout" aria-label="Book a consultation">
+                <p class="callout__head" data-i18n="free.head">Free consultation</p>
+                <p class="callout__lead" data-i18n="free.lead"><strong>Start with a free call.</strong> We'll learn about your business and target markets.</p>
+                <a class="btn" href="#contact" data-i18n="free.cta">Book a free consultation</a>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p data-i18n="foot">© 2026 Meridian Frame. Bengaluru, India.</p>
+        <nav aria-label="Back to sections" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var I18N = {
+          en: {
+            "drag": "Drag to turn 360°",
+            "eyebrow": "Meridian Frame · Bengaluru, India",
+            "h1": "Grow across borders. Tell it on screen.",
+            "sub": "One partner for international business consulting, digital advertising and AI agents: films, ad clips, social media and AI that works for your business.",
+            "meta": "For founders, brands and SMEs · Clients worldwide",
+            "next": "Next step",
+            "lead": "<strong>Book a free consultation.</strong> Tell us about your business and where you want to grow.",
+            "cta1": "Book a free consultation",
+            "cta2": "See our services",
+            "what.eyebrow": "What we do",
+            "what.h2": "We help you expand overseas, and tell your story on screen.",
+            "what.c1.h": "Overseas Business Consultancy",
+            "what.c1.meta": "Strategy · Setup · Trade · Compliance",
+            "what.c1.note": "Market-entry strategy, choosing the right country and partners, company setup guidance, export/import and cross-border trade planning, local compliance and documentation coordination, and go-to-market planning.",
+            "what.c2.h": "Digital Advertising & Production",
+            "what.c2.meta": "Films · Ads · Social · Campaigns",
+            "what.c2.note": "Brand films and corporate movies; ad clips for TV, YouTube and OTT; short-form reels for Instagram, YouTube Shorts and Facebook; social media management and content calendars; paid Meta and Google campaigns; scripting, shooting, editing and motion graphics.",
+            "services.eyebrow": "Services",
+            "services.h2": "Seven services, from entry plan to AI agents.",
+            "s1.h": "Market Entry Strategy", "s1.p": "Research, country selection and a clear entry plan.",
+            "s2.h": "Business Setup Support", "s2.p": "Guidance on registration, partners and documentation abroad.",
+            "s3.h": "Brand Films & Movies", "s3.p": "Corporate films, documentaries and story-led brand movies.",
+            "s4.h": "Ad Clips & Commercials", "s4.p": "15 to 60 second ads for TV, YouTube and OTT.",
+            "s5.h": "Social Media Content & Management", "s5.p": "Reels, posts, calendars and community handling.",
+            "s6.h": "Performance Advertising", "s6.p": "Targeted Meta and Google ad campaigns with reporting.",
+            "s7.h": "AI Agents", "s7.p": "Voice and task AI agents that handle calls, bookings, support and follow-ups.",
+            "why.eyebrow": "Why Meridian Frame",
+            "why.h2": "Strategy and storytelling, under one roof.",
+            "w1.h": "One team", "w1.p": "The same people shape your strategy and tell your story.",
+            "w2.h": "Made for each market", "w2.p": "Content built for each target market and language.",
+            "w3.h": "Concept to launch", "w3.p": "From the first idea to the live campaign, under one roof.",
+            "w4.h": "Clear pricing", "w4.p": "Transparent, milestone-based pricing.",
+            "how.eyebrow": "How we work",
+            "how.h2": "Four steps, starting with a free call.",
+            "how.free": "Free",
+            "h1.h": "Discover", "h1.p": "A free call to understand your business and target markets.",
+            "h2.h": "Plan", "h2.p": "Market strategy plus a content and campaign plan.",
+            "h3.h": "Produce", "h3.p": "Script, shoot, edit and localise.",
+            "h4.h": "Launch & grow", "h4.p": "Publish, run ads, report results and refine.",
+            "contact.eyebrow": "Contact",
+            "contact.h2": "Tell us where you want to grow.",
+            "form.h": "Send an enquiry",
+            "form.name": "Name", "form.email": "Email", "form.phone": "Phone (optional)",
+            "form.service": "Service interested in", "form.message": "Message", "form.send": "Send enquiry",
+            "opt.consult": "Overseas Business Consultancy", "opt.films": "Brand Films & Movies",
+            "opt.ads": "Ad Clips & Commercials", "opt.social": "Social Media",
+            "opt.perf": "Performance Advertising", "opt.ai": "AI Agents", "opt.other": "Other",
+            "loc.h": "Location", "loc.p": "Bengaluru, Karnataka, India. Working with clients worldwide.",
+            "free.head": "Free consultation",
+            "free.lead": "<strong>Start with a free call.</strong> We'll learn about your business and target markets.",
+            "free.cta": "Book a free consultation",
+            "foot": "© 2026 Meridian Frame. Bengaluru, India.",
+            "nav.what": "What we do", "nav.services": "Services", "nav.why": "Why us", "nav.how": "How we work", "nav.contact": "Contact"
+          },
+          ar: {
+            "drag": "اسحب للتدوير 360°",
+            "eyebrow": "Meridian Frame · بنغالورو، الهند",
+            "h1": "انمُ عبر الحدود، واروِ قصتك على الشاشة.",
+            "sub": "شريك واحد للاستشارات الدولية للأعمال، والإعلان الرقمي ووكلاء الذكاء الاصطناعي: أفلام، مقاطع إعلانية، وسائل تواصل اجتماعي، وذكاء اصطناعي يعمل لصالح عملك.",
+            "meta": "للمؤسسين والعلامات التجارية والشركات الصغيرة والمتوسطة · عملاء حول العالم",
+            "next": "الخطوة التالية",
+            "lead": "<strong>احجز استشارة مجانية.</strong> أخبرنا عن عملك وأين تريد أن تنمو.",
+            "cta1": "احجز استشارة مجانية",
+            "cta2": "اطّلع على خدماتنا",
+            "what.eyebrow": "ما نقوم به",
+            "what.h2": "نساعدك على التوسع خارجياً، ونروي قصتك على الشاشة.",
+            "what.c1.h": "استشارات الأعمال الدولية",
+            "what.c1.meta": "استراتيجية · تأسيس · تجارة · امتثال",
+            "what.c1.note": "استراتيجية دخول السوق، واختيار الدولة والشركاء المناسبين، وإرشادات تأسيس الشركة، وتخطيط الاستيراد والتصدير والتجارة عبر الحدود، وتنسيق الامتثال المحلي والمستندات، وتخطيط الدخول إلى السوق.",
+            "what.c2.h": "الإعلان الرقمي والإنتاج",
+            "what.c2.meta": "أفلام · إعلانات · تواصل اجتماعي · حملات",
+            "what.c2.note": "أفلام العلامات التجارية والأفلام المؤسسية؛ مقاطع إعلانية للتلفزيون ويوتيوب وOTT؛ ريلز قصيرة لإنستغرام ويوتيوب شورتس وفيسبوك؛ إدارة وسائل التواصل الاجتماعي وتقاويم المحتوى؛ حملات مدفوعة على ميتا وجوجل؛ كتابة السيناريو والتصوير والمونتاج والموشن جرافيك.",
+            "services.eyebrow": "الخدمات",
+            "services.h2": "سبع خدمات، من خطة الدخول إلى وكلاء الذكاء الاصطناعي.",
+            "s1.h": "استراتيجية دخول السوق", "s1.p": "بحث واختيار الدولة وخطة دخول واضحة.",
+            "s2.h": "دعم تأسيس الأعمال", "s2.p": "إرشادات حول التسجيل والشركاء والمستندات في الخارج.",
+            "s3.h": "أفلام العلامات التجارية والأفلام", "s3.p": "أفلام مؤسسية ووثائقيات وأفلام علامات تجارية قائمة على القصة.",
+            "s4.h": "مقاطع إعلانية وإعلانات تجارية", "s4.p": "إعلانات من 15 إلى 60 ثانية للتلفزيون ويوتيوب وOTT.",
+            "s5.h": "محتوى وإدارة وسائل التواصل الاجتماعي", "s5.p": "ريلز ومنشورات وتقاويم وإدارة المجتمع.",
+            "s6.h": "الإعلان القائم على الأداء", "s6.p": "حملات إعلانية مستهدفة على ميتا وجوجل مع تقارير.",
+            "s7.h": "وكلاء الذكاء الاصطناعي", "s7.p": "وكلاء صوتيون ووكلاء مهام بالذكاء الاصطناعي يتولون المكالمات والحجوزات والدعم والمتابعات.",
+            "why.eyebrow": "لماذا Meridian Frame",
+            "why.h2": "الاستراتيجية ورواية القصص، تحت سقف واحد.",
+            "w1.h": "فريق واحد", "w1.p": "نفس الأشخاص يصوغون استراتيجيتك ويروون قصتك.",
+            "w2.h": "مصمّم لكل سوق", "w2.p": "محتوى مبني لكل سوق مستهدف وكل لغة.",
+            "w3.h": "من الفكرة إلى الإطلاق", "w3.p": "من أول فكرة إلى الحملة الحية، تحت سقف واحد.",
+            "w4.h": "تسعير واضح", "w4.p": "تسعير شفاف قائم على المراحل.",
+            "how.eyebrow": "كيف نعمل",
+            "how.h2": "أربع خطوات، تبدأ بمكالمة مجانية.",
+            "how.free": "مجاناً",
+            "h1.h": "الاستكشاف", "h1.p": "مكالمة مجانية لفهم عملك والأسواق المستهدفة.",
+            "h2.h": "التخطيط", "h2.p": "استراتيجية السوق مع خطة المحتوى والحملات.",
+            "h3.h": "الإنتاج", "h3.p": "كتابة وتصوير ومونتاج وتوطين.",
+            "h4.h": "الإطلاق والنمو", "h4.p": "النشر وإدارة الإعلانات وتقارير النتائج والتحسين.",
+            "contact.eyebrow": "تواصل معنا",
+            "contact.h2": "أخبرنا أين تريد أن تنمو.",
+            "form.h": "أرسل استفساراً",
+            "form.name": "الاسم", "form.email": "البريد الإلكتروني", "form.phone": "الهاتف (اختياري)",
+            "form.service": "الخدمة التي تهمك", "form.message": "الرسالة", "form.send": "إرسال الاستفسار",
+            "opt.consult": "استشارات الأعمال الدولية", "opt.films": "أفلام العلامات التجارية والأفلام",
+            "opt.ads": "مقاطع إعلانية وإعلانات تجارية", "opt.social": "وسائل التواصل الاجتماعي",
+            "opt.perf": "الإعلان القائم على الأداء", "opt.ai": "وكلاء الذكاء الاصطناعي", "opt.other": "أخرى",
+            "loc.h": "الموقع", "loc.p": "بنغالورو، كارناتاكا، الهند. نعمل مع عملاء حول العالم.",
+            "free.head": "استشارة مجانية",
+            "free.lead": "<strong>ابدأ بمكالمة مجانية.</strong> سنتعرف على عملك والأسواق المستهدفة.",
+            "free.cta": "احجز استشارة مجانية",
+            "foot": "© 2026 Meridian Frame. بنغالورو، الهند.",
+            "nav.what": "ما نقوم به", "nav.services": "الخدمات", "nav.why": "لماذا نحن", "nav.how": "كيف نعمل", "nav.contact": "تواصل"
+          }
+        };
+        var current = "en";
+        function apply(lang) {
+          current = lang;
+          var dict = I18N[lang];
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            if (dict[key] != null) el.innerHTML = dict[key];
+          });
+          document.querySelectorAll(".lang-switch button").forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-setlang") === lang));
+          });
+          var labels = { what: dict["nav.what"], services: dict["nav.services"], why: dict["nav.why"], how: dict["nav.how"], contact: dict["nav.contact"] };
+          document.querySelectorAll('header.nav a[href^="#"], .foot nav a[href^="#"]').forEach(function (a) {
+            var id = a.getAttribute("href").slice(1);
+            if (id === "top") a.textContent = lang === "ar" ? "أعلى" : "Top";
+            else if (labels[id]) a.textContent = labels[id];
+          });
+          document.title = lang === "ar" ? "Meridian Frame · انمُ عبر الحدود، واروِ قصتك على الشاشة." : "Meridian Frame · Grow across borders. Tell it on screen.";
+        }
+        document.querySelectorAll(".lang-switch button").forEach(function (b) {
+          b.addEventListener("click", function () { apply(b.getAttribute("data-setlang")); });
+        });
+        apply("en");
+        window.mfApplyLang = apply;
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById("wa-form");
+        if (!form) return;
+        var btn = form.querySelector('button[type="submit"]');
+        var status = form.querySelector(".x-form__status");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = form.elements;
+          var payload = {
+            access_key: "9fedab06-5fde-4398-8495-ebed05810a67",
+            subject: "New enquiry from Meridian Frame website (Arabic page)",
+            from_name: "Meridian Frame website",
+            name: f.name.value.trim(),
+            email: f.email.value.trim(),
+            phone: f.phone.value.trim(),
+            service: f.service.value,
+            message: f.message.value.trim(),
+            botcheck: f.botcheck.checked
+          };
+          btn.disabled = true;
+          btn.textContent = document.documentElement.lang === "ar" ? "جارٍ الإرسال…" : "Sending…";
+          status.textContent = "";
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (json) {
+              if (json && json.success) {
+                status.textContent = document.documentElement.lang === "ar" ? "شكراً لك. تم إرسال استفسارك وسنرد قريباً." : "Thank you. Your enquiry has been sent, and we'll reply soon.";
+                form.reset();
+              } else {
+                status.textContent = document.documentElement.lang === "ar" ? "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى." : "Sorry, something went wrong. Please try again.";
+              }
+            })
+            .catch(function () {
+              status.textContent = document.documentElement.lang === "ar" ? "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى." : "Sorry, something went wrong. Please try again.";
+            })
+            .then(function () {
+              btn.disabled = false;
+              btn.textContent = document.documentElement.lang === "ar" ? "إرسال الاستفسار" : "Send enquiry";
+            });
+        });
+      })();
+    </script>
+    <script src="../hark.js"></script>
+    <script src="../hark-cards.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/hero3d.js"></script>
+    <script src="../js/depth.js" defer></script>
+  </body>
+</html>
