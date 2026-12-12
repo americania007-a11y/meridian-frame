@@ -35,6 +35,9 @@
       .x-stack { display: grid; gap: 16px; align-content: start; }
       @media (max-width: 599px) { .x-form { padding: 18px; } }
     </style>
+    <link rel="stylesheet" href="../css/smoke.css" />
+    <link rel="stylesheet" href="../css/camlive.css" />
+    <link rel="stylesheet" href="../css/buttons3d.css" />
   </head>
   <body>
     <div class="page" id="top">
@@ -44,7 +47,7 @@
         <button type="button" data-setlang="ar" aria-pressed="false">العربية</button>
       </div>
       <main class="main">
-        <section class="hero">
+        <section class="hero" data-cam="rooftop" data-smoke>
           <img class="hero__img" src="../hero.jpg" alt="A cinema camera on a rooftop overlooking a city at dusk" />
           <div class="mf3d" id="mf3d">
             <span class="mf3d__hint" aria-hidden="true" data-i18n="drag">Drag to turn 360°</span>
@@ -72,7 +75,7 @@
           </div>
           <div class="photo-cards">
             <article class="photo-card" id="consultancy">
-              <div class="photo-card__stage">
+              <div class="photo-card__stage" data-smoke>
                 <div class="photo-card__photos"><img src="../consulting.jpg" alt="Overseas business consultancy" /></div>
               </div>
               <div class="photo-card__body">
@@ -82,7 +85,7 @@
               </div>
             </article>
             <article class="photo-card" id="production">
-              <div class="photo-card__stage">
+              <div class="photo-card__stage" data-smoke>
                 <div class="photo-card__photos"><img src="../production.jpg" alt="Digital advertising and production" /></div>
               </div>
               <div class="photo-card__body">
@@ -396,6 +399,9 @@
     </script>
     <script type="module" src="../js/hero3d.js"></script>
     <script src="../js/depth.js" defer></script>
+    <script src="../js/camlive.js" defer></script>
+    <script src="../js/smoke.js" defer></script>
+    <script src="../js/buttons3d.js" defer></script>
     <script src="/js/pagelinks.js" defer></script>
   </body>
 </html>

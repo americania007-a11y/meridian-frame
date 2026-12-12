@@ -1,0 +1,145 @@
+/* Meridian Frame: the hero films (js/camlive.js). Changes nothing until the script adds .mf-cam-on. */
+.mf-cam-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  scale: 1.03;
+  animation: mf-cam-push 26s ease-in-out infinite alternate;
+  will-change: scale, translate;
+}
+.mf-cam-stage > .hero__img { z-index: 0; }
+@keyframes mf-cam-push { from { scale: 1.03; } to { scale: 1.11; } }
+
+/* focus breathing: wide screens only, phones keep it light */
+@media (hover: hover) and (pointer: fine) {
+  .mf-cam-stage { animation: mf-cam-push 26s ease-in-out infinite alternate, mf-cam-focus 7.5s ease-in-out infinite; }
+}
+@keyframes mf-cam-focus {
+  0%, 100% { filter: blur(0) contrast(1); }
+  46% { filter: blur(0.9px) contrast(0.97); }
+  58% { filter: blur(0.15px) contrast(1.02); }
+}
+
+/* the camera on its own layer, panning a touch on its tripod */
+.mf-cam-headwrap { position: absolute; inset: 0; z-index: 1; }
+.mf-cam-head {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  animation: mf-cam-pan 11s ease-in-out infinite;
+}
+@keyframes mf-cam-pan {
+  0%, 100% { rotate: -0.5deg; }
+  45% { rotate: 0.7deg; }
+  70% { rotate: 0.35deg; }
+}
+.mf-cam-tally {
+  --d: 7px;
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  background: #ff2a2a;
+  box-shadow: 0 0 calc(var(--d) * 1.2) calc(var(--d) * 0.4) rgb(255 40 40 / 0.75), 0 0 calc(var(--d) * 4) rgb(255 40 40 / 0.35);
+  animation: mf-cam-blink 1s steps(1, end) infinite;
+}
+@keyframes mf-cam-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+
+/* a soft light sweep across the frame, and a gentle glint on the lens */
+.mf-cam-flare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at var(--lx, 30%) var(--ly, 33%), rgb(255 226 170 / 0.35), rgb(255 200 120 / 0.08) 3%, transparent 9%),
+    linear-gradient(105deg, transparent 38%, rgb(255 222 160 / 0.20) 47%, rgb(150 230 255 / 0.10) 51%, transparent 60%);
+  background-size: 100% 100%, 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 130% 0;
+  animation: mf-cam-sweep 11s ease-in-out infinite, mf-cam-glint 5s ease-in-out infinite;
+}
+@keyframes mf-cam-sweep {
+  0%, 30% { background-position: 0 0, 130% 0; }
+  70%, 100% { background-position: 0 0, -30% 0; }
+}
+@keyframes mf-cam-glint { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+
+/* ---------- viewfinder ---------- */
+.mf-vf {
+  position: absolute;
+  inset: 12px;
+  z-index: 0;
+  pointer-events: none;
+  direction: ltr;
+  color: #fff;
+}
+.mf-vf__c {
+  position: absolute;
+  width: clamp(18px, 3vw, 30px);
+  height: clamp(18px, 3vw, 30px);
+  border: 0 solid rgb(255 255 255 / 0.78);
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.5));
+}
+.mf-vf__c--tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 4px; }
+.mf-vf__c--tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 4px; }
+.mf-vf__c--bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 4px; }
+.mf-vf__c--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 4px; }
+.mf-vf__cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  opacity: 0.35;
+  background: linear-gradient(#fff, #fff) center / 100% 1px no-repeat, linear-gradient(#fff, #fff) center / 1px 100% no-repeat;
+}
+.mf-vf__hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 500 11px/1 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.mf-vf__rec { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #fff; }
+.mf-vf__rec i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3030;
+  box-shadow: 0 0 6px 1px rgb(255 48 48 / 0.85);
+  animation: mf-cam-blink 1s steps(1, end) infinite;
+}
+.mf-vf__tc { min-width: 11ch; }
+.mf-vf__fmt { opacity: 0.8; }
+@media (max-width: 420px) {
+  .mf-vf { inset: 8px; }
+  .mf-vf__hud { top: 6px; left: 8px; gap: 7px; padding: 4px 8px; font-size: 10px; }
+  .mf-vf__cross { display: none; }
+}
+/* off screen: stop every animation */
+.mf-cam-paused .mf-cam-stage, .mf-cam-paused .mf-cam-stage *, .mf-cam-paused .mf-vf * { animation-play-state: paused; }
+
+/* reduced motion: a still viewfinder over a still photo */
+.mf-cam-still .mf-cam-stage, .mf-cam-still .mf-cam-stage *, .mf-cam-still .mf-vf * { animation: none !important; }
+.mf-cam-still .mf-cam-stage { scale: 1; }
+.mf-cam-still .mf-cam-flare { background-position: 0 0, 130% 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mf-cam-stage, .mf-cam-stage *, .mf-vf * { animation: none !important; }
+}

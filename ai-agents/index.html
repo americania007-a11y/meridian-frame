@@ -59,6 +59,9 @@
         .x-form { grid-template-columns: 1fr; padding: 18px; }
       }
     </style>
+    <link rel="stylesheet" href="../css/smoke.css" />
+    <link rel="stylesheet" href="../css/camlive.css" />
+    <link rel="stylesheet" href="../css/buttons3d.css" />
   </head>
   <body>
     <div class="page" id="top">
@@ -69,7 +72,7 @@
       </div>
       <header class="nav glass" data-auto></header>
       <main class="main">
-        <section class="hero">
+        <section class="hero" data-cam data-smoke>
           <img class="hero__img" src="image-dab625b4.png" alt="A reception desk with a glowing voice waveform and a headset" data-i18n-alt="h_alt" />
           <div class="mf3d mf3d--voice" id="mf3d">
             <span class="mf3d__hint" aria-hidden="true" data-i18n="v3d_hint">Drag to rotate</span>
@@ -798,6 +801,9 @@
       }
     </script>
     <script type="module" src="../js/voice3d.js"></script>
+    <script src="../js/camlive.js" defer></script>
+    <script src="../js/smoke.js" defer></script>
+    <script src="../js/buttons3d.js" defer></script>
     <script src="/js/pagelinks.js" defer></script>
   </body>
 </html>
