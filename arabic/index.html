@@ -15,6 +15,16 @@
     <link rel="stylesheet" href="../hark-cards.css" />
     <link rel="stylesheet" href="../css/mf3d.css" />
     <style>
+      .x-subhead { font: var(--type-heading); color: var(--text-primary); margin-top: 16px; }
+      .x-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 639px) { .x-reels { grid-template-columns: minmax(0, 1fr); } }
+      .x-reel { display: grid; gap: 12px; align-content: start; padding: 12px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-reel__frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-m); overflow: hidden; background: var(--fill-primary); }
+      .x-reel__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-reel__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 4px; }
+      .x-reel__foot h3 { font: var(--type-label); color: var(--text-primary); }
+      .x-reel__foot p { font: var(--type-caption); color: var(--text-secondary); }
+      .x-reel__foot .btn { min-height: var(--tap); cursor: pointer; flex: none; }
       .lang-switch { position: absolute; top: 14px; right: clamp(12px, 3vw, 28px); z-index: 5; display: flex; gap: 6px; }
       .lang-switch button { min-height: 36px; padding: 0 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
       .lang-switch button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
@@ -115,6 +125,73 @@
             <div><h3 data-i18n="s5.h">Social Media Content &amp; Management</h3><p data-i18n="s5.p">Reels, posts, calendars and community handling.</p></div>
             <div><h3 data-i18n="s6.h">Performance Advertising</h3><p data-i18n="s6.p">Targeted Meta and Google ad campaigns with reporting.</p></div>
             <div><h3 data-i18n="s7.h">AI Agents</h3><p data-i18n="s7.p">Voice and task AI agents that handle calls, bookings, support and follow-ups.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="reels" data-nav="Reels">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="reels.eyebrow">Reels</p>
+            <h2 data-i18n="reels.h2">Social reels for Oman brands, in English and Arabic.</h2>
+          </div>
+          <h3 class="x-subhead" data-i18n="reels.ar">In Arabic</h3>
+          <div class="x-reels">
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../ansab-reel-ar.mp4" muted loop playsinline preload="metadata" controls aria-label="Al Ansab Oasis reel, Arabic"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.ansab.h">Al Ansab Oasis</h3><p data-i18n="r.ansab.ar">Workforce partner ad · Arabic</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../lubanor-reel-ar.mp4" muted loop playsinline preload="metadata" controls aria-label="Lubanor reel, Arabic"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.lubanor.h">Lubanor</h3><p data-i18n="r.lubanor.ar">Digital marketing ad · Arabic</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../sizzle-reel-ar.mp4" muted loop playsinline preload="metadata" controls aria-label="Sizzle Oman reel, Arabic"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.sizzle.h">Sizzle Oman</h3><p data-i18n="r.sizzle.ar">Idea to reality ad · Arabic</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
+          </div>
+          <h3 class="x-subhead" data-i18n="reels.en">In English</h3>
+          <div class="x-reels">
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../ansab-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Al Ansab Oasis reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.ansab.h">Al Ansab Oasis</h3><p data-i18n="r.ansab.en">Workforce partner ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../lubanor-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Lubanor reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.lubanor.h">Lubanor</h3><p data-i18n="r.lubanor.en">Digital marketing ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
+            <article class="x-reel">
+              <div class="x-reel__frame">
+                <video src="../sizzle-reel-en.mp4" muted loop playsinline preload="metadata" controls aria-label="Sizzle Oman reel, English"></video>
+              </div>
+              <div class="x-reel__foot">
+                <div><h3 data-i18n="r.sizzle.h">Sizzle Oman</h3><p data-i18n="r.sizzle.en">Idea to reality ad · English</p></div>
+                <button type="button" class="btn x-reel__sound" aria-pressed="false" data-i18n="reels.unmute">Unmute</button>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -232,6 +309,10 @@
             "s5.h": "Social Media Content & Management", "s5.p": "Reels, posts, calendars and community handling.",
             "s6.h": "Performance Advertising", "s6.p": "Targeted Meta and Google ad campaigns with reporting.",
             "s7.h": "AI Agents", "s7.p": "Voice and task AI agents that handle calls, bookings, support and follow-ups.",
+            "reels.eyebrow": "Reels", "reels.h2": "Social reels for Oman brands, in English and Arabic.", "reels.ar": "In Arabic", "reels.en": "In English", "reels.unmute": "Unmute",
+            "r.ansab.h": "Al Ansab Oasis", "r.ansab.en": "Workforce partner ad · English", "r.ansab.ar": "Workforce partner ad · Arabic",
+            "r.lubanor.h": "Lubanor", "r.lubanor.en": "Digital marketing ad · English", "r.lubanor.ar": "Digital marketing ad · Arabic",
+            "r.sizzle.h": "Sizzle Oman", "r.sizzle.en": "Idea to reality ad · English", "r.sizzle.ar": "Idea to reality ad · Arabic",
             "why.eyebrow": "Why Meridian Frame",
             "why.h2": "Strategy and storytelling, under one roof.",
             "w1.h": "One team", "w1.p": "The same people shape your strategy and tell your story.",
@@ -287,6 +368,10 @@
             "s5.h": "محتوى وإدارة وسائل التواصل الاجتماعي", "s5.p": "ريلز ومنشورات وتقاويم وإدارة المجتمع.",
             "s6.h": "الإعلان القائم على الأداء", "s6.p": "حملات إعلانية مستهدفة على ميتا وجوجل مع تقارير.",
             "s7.h": "وكلاء الذكاء الاصطناعي", "s7.p": "وكلاء صوتيون ووكلاء مهام بالذكاء الاصطناعي يتولون المكالمات والحجوزات والدعم والمتابعات.",
+            "reels.eyebrow": "ريلز", "reels.h2": "ريلز لعلامات تجارية عُمانية، بالعربية والإنجليزية.", "reels.ar": "بالعربية", "reels.en": "بالإنجليزية", "reels.unmute": "تشغيل الصوت",
+            "r.ansab.h": "واحة الأنساب", "r.ansab.en": "إعلان شريك القوى العاملة · بالإنجليزية", "r.ansab.ar": "إعلان شريك القوى العاملة · بالعربية",
+            "r.lubanor.h": "لوبانور", "r.lubanor.en": "إعلان التسويق الرقمي · بالإنجليزية", "r.lubanor.ar": "إعلان التسويق الرقمي · بالعربية",
+            "r.sizzle.h": "سيزل عُمان", "r.sizzle.en": "إعلان من الفكرة إلى الواقع · بالإنجليزية", "r.sizzle.ar": "إعلان من الفكرة إلى الواقع · بالعربية",
             "why.eyebrow": "لماذا Meridian Frame",
             "why.h2": "الاستراتيجية ورواية القصص، تحت سقف واحد.",
             "w1.h": "فريق واحد", "w1.p": "نفس الأشخاص يصوغون استراتيجيتك ويروون قصتك.",
@@ -389,6 +474,28 @@
               btn.textContent = document.documentElement.lang === "ar" ? "إرسال الاستفسار" : "Send enquiry";
             });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        var reels = document.querySelectorAll(".x-reel");
+        function label(muted) {
+          var ar = document.documentElement.lang === "ar";
+          return muted ? (ar ? "تشغيل الصوت" : "Unmute") : (ar ? "كتم الصوت" : "Mute");
+        }
+        reels.forEach(function (card) {
+          var v = card.querySelector("video"), b = card.querySelector(".x-reel__sound");
+          function sync() { b.textContent = label(v.muted); b.setAttribute("aria-pressed", String(!v.muted)); }
+          b.addEventListener("click", function () { v.muted = !v.muted; sync(); if (!v.muted && v.paused) play(v); });
+          v.addEventListener("volumechange", sync);
+          new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        });
+        if (!("IntersectionObserver" in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { var v = e.target.querySelector("video"); if (e.isIntersecting) play(v); else if (!v.paused) v.pause(); });
+        }, { threshold: 0.5 });
+        reels.forEach(function (c) { io.observe(c); });
       })();
     </script>
     <script src="../hark.js"></script>
