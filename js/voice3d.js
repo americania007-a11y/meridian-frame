@@ -197,9 +197,25 @@ function start() {
   const MOON_R = 0.24, MOON_A = 1.95, MOON_B = 1.62;
   const moon = new THREE.Mesh(
     new THREE.SphereGeometry(MOON_R, 48, 32),
-    new THREE.MeshStandardMaterial({ color: 0xd8d8d8, map: tex("moon-3d.jpg", true), bumpMap: tex("moon-3d.jpg"), bumpScale: 0.02, roughness: 1, metalness: 0, envMapIntensity: 0.1 }),
+    // glowing white Moon: pale silver surface that lights itself, craters kept faint
+    new THREE.MeshStandardMaterial({ color: 0xffffff, map: tex("moon-3d.jpg", true), bumpMap: tex("moon-3d.jpg"), bumpScale: 0.008, roughness: 1, metalness: 0, envMapIntensity: 0.25,
+      emissive: 0xf4f6ff, emissiveMap: tex("moon-3d.jpg", true), emissiveIntensity: 0.85 }),
   );
   moonOrbit.add(moon);
+  // soft white halo around the Moon (camera-facing sprite, additive)
+  const moonHalo = (function () {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, "rgba(255,255,255,0.85)"); r.addColorStop(0.28, "rgba(245,248,255,0.55)");
+    r.addColorStop(0.55, "rgba(225,235,255,0.18)"); r.addColorStop(1, "rgba(220,230,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0.9 }));
+    sp.scale.set(MOON_R * 5.2, MOON_R * 5.2, 1);
+    sp.renderOrder = -1;
+    return sp;
+  })();
+  moon.add(moonHalo);
   function placeMoon(t) {
     const a = t * 0.3;
     moon.position.set(Math.cos(a) * MOON_A, 0, Math.sin(a) * MOON_B);
