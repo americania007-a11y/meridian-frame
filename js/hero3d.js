@@ -340,7 +340,7 @@ function start() {
       stage.style.setProperty("--mf3d-size", size + "px");
       stage.style.setProperty("--mf3d-h", h + "px");
       stage.style.setProperty("--mf3d-left", left + "px");
-      stage.style.setProperty("--mf3d-top", Math.max(0, co.top - hr.top - 24) + "px"); // up level with the camera and the box
+      stage.style.setProperty("--mf3d-top", "0px"); // as high as the hero allows
     } else {
       ["--mf3d-top", "--mf3d-left", "--mf3d-size", "--mf3d-h"].forEach((k) => stage.style.removeProperty(k));
     }
@@ -355,6 +355,9 @@ function start() {
     const zW = half / (Math.tan(fov) * camera.aspect);
     const zH = (half * 0.82) / Math.tan(fov);
     camera.position.z = Math.max(zW, zH) + 0.6;
+    // wide screens: lift the globe towards the top of its box, level with the camera in the photo
+    if (stage.style.getPropertyValue("--mf3d-top")) camera.setViewOffset(w, h, 0, h * 0.2, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     kick();
   }
