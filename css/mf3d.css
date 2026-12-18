@@ -49,15 +49,15 @@
 /* Wide screens: the copy keeps the left column, the globe takes the right one under the callout. */
 @media (min-width: 900px) {
   .mf3d-on .hero:has(> .mf3d) { min-height: clamp(600px, 74vh, 700px); }
-  .mf3d-on .hero > .hero__copy { max-width: min(34rem, 42%); }
-  /* the globe: upper middle, between the headline and the Next step box */
+  .mf3d-on .hero > .hero__copy { max-width: min(40rem, 56%); }
+  /* the globe: centred between the camera in the photo and the Next step box, original size */
   .mf3d-on .hero > .mf3d {
     top: var(--mf3d-top, 72px);
     left: var(--mf3d-left, 44%);
     right: auto;
     bottom: auto;
-    width: var(--mf3d-size, 320px);
-    height: var(--mf3d-size, 320px);
+    width: var(--mf3d-size, min(42%, 480px));
+    height: var(--mf3d-h, 440px);
   }
 }
 /* Phones and tablets: the globe gets its own band at the top of the hero, above the copy. */

@@ -317,24 +317,32 @@ function start() {
 
   /* ---------- sizing: keep the whole globe and its orbit in view ---------- */
   function placeStage() {
-    // Wide screens: the globe sits in the upper middle of the hero, between the headline and the "Next step" box.
+    // Wide screens: the globe (same size as before) is centred between the camera in the hero photo
+    // and the "Next step" consultation box.
     const callout = hero.querySelector(".callout");
-    const copy = hero.querySelector(".hero__copy");
-    if (callout && copy && getComputedStyle(callout).position === "absolute") {
-      const hr = hero.getBoundingClientRect();
-      const cp = copy.getBoundingClientRect(), co = callout.getBoundingClientRect();
-      const rtl = co.left < cp.left; // Arabic page: the Next step box is on the left
-      const left = (rtl ? co.right : cp.right) - hr.left;
-      const right = (rtl ? cp.left : co.left) - hr.left;
-      const gap = right - left;
-      const size = Math.max(220, Math.min(380, gap - 16, hr.height * 0.6));
+    if (callout && getComputedStyle(callout).position === "absolute") {
+      const hr = hero.getBoundingClientRect(), co = callout.getBoundingClientRect();
+      const W = hr.width, H = hr.height;
+      const size = Math.min(W * 0.42, 480);           // the original width
+      const h = Math.min(Math.max(H - 96, 320), 480);  // about the original height
+      // where the camera falls in the photo: about 27% across, object-fit cover at 40% 60%
+      let camX = W * 0.27;
+      const img = hero.querySelector(".hero__img");
+      if (img && img.naturalWidth) {
+        const sc = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+        const iw = img.naturalWidth * sc;
+        camX = (W - iw) * 0.40 + iw * 0.27;
+      }
+      const rtl = co.left < hr.left + W / 2;           // Arabic page: the box is on the left
+      const boxEdge = (rtl ? co.right : co.left) - hr.left;
+      let left = (camX + boxEdge) / 2 - size / 2;
+      left = Math.max(0, left);
       stage.style.setProperty("--mf3d-size", size + "px");
-      stage.style.setProperty("--mf3d-left", (left + Math.max(0, (gap - size) / 2)) + "px");
-      stage.style.setProperty("--mf3d-top", Math.max(callout.offsetTop, 72) + "px");
+      stage.style.setProperty("--mf3d-h", h + "px");
+      stage.style.setProperty("--mf3d-left", left + "px");
+      stage.style.setProperty("--mf3d-top", Math.max(48, (H - h) / 2) + "px");
     } else {
-      stage.style.removeProperty("--mf3d-top");
-      stage.style.removeProperty("--mf3d-left");
-      stage.style.removeProperty("--mf3d-size");
+      ["--mf3d-top", "--mf3d-left", "--mf3d-size", "--mf3d-h"].forEach((k) => stage.style.removeProperty(k));
     }
   }
   function resize() {
