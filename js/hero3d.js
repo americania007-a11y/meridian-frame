@@ -340,9 +340,14 @@ function start() {
       stage.style.setProperty("--mf3d-size", size + "px");
       stage.style.setProperty("--mf3d-h", h + "px");
       stage.style.setProperty("--mf3d-left", left + "px");
-      stage.style.setProperty("--mf3d-top", "0px"); // as high as the hero allows
+      stage.style.setProperty("--mf3d-top", "0px");
+      // lift the globe so its centre is level with the "Book a free consultation" button
+      const btn = callout.querySelector(".btn");
+      const btnY = btn ? btn.getBoundingClientRect().top + btn.offsetHeight / 2 - hr.top : h * 0.3;
+      stage.dataset.lift = String(Math.max(0, h / 2 - btnY));
     } else {
       ["--mf3d-top", "--mf3d-left", "--mf3d-size", "--mf3d-h"].forEach((k) => stage.style.removeProperty(k));
+      delete stage.dataset.lift;
     }
   }
   function resize() {
@@ -356,7 +361,7 @@ function start() {
     const zH = (half * 0.82) / Math.tan(fov);
     camera.position.z = Math.max(zW, zH) + 0.6;
     // wide screens: lift the globe towards the top of its box, level with the camera in the photo
-    if (stage.style.getPropertyValue("--mf3d-top")) camera.setViewOffset(w, h, 0, h * 0.2, w, h);
+    if (stage.dataset.lift) camera.setViewOffset(w, h, 0, Number(stage.dataset.lift), w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     kick();
