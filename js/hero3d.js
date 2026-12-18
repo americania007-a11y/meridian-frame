@@ -340,7 +340,7 @@ function start() {
       stage.style.setProperty("--mf3d-size", size + "px");
       stage.style.setProperty("--mf3d-h", h + "px");
       stage.style.setProperty("--mf3d-left", left + "px");
-      stage.style.setProperty("--mf3d-top", Math.max(48, (H - h) / 2) + "px");
+      stage.style.setProperty("--mf3d-top", Math.max(0, co.top - hr.top - 24) + "px"); // up level with the camera and the box
     } else {
       ["--mf3d-top", "--mf3d-left", "--mf3d-size", "--mf3d-h"].forEach((k) => stage.style.removeProperty(k));
     }
