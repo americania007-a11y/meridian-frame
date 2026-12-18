@@ -317,13 +317,24 @@ function start() {
 
   /* ---------- sizing: keep the whole globe and its orbit in view ---------- */
   function placeStage() {
-    // On wide screens the stage sits in the hero's right column, under the "Next step" box.
+    // Wide screens: the globe sits in the upper middle of the hero, between the headline and the "Next step" box.
     const callout = hero.querySelector(".callout");
-    if (callout && getComputedStyle(callout).position === "absolute") {
-      const top = callout.offsetTop + callout.offsetHeight + 8;
-      stage.style.setProperty("--mf3d-top", top + "px");
+    const copy = hero.querySelector(".hero__copy");
+    if (callout && copy && getComputedStyle(callout).position === "absolute") {
+      const hr = hero.getBoundingClientRect();
+      const cp = copy.getBoundingClientRect(), co = callout.getBoundingClientRect();
+      const rtl = co.left < cp.left; // Arabic page: the Next step box is on the left
+      const left = (rtl ? co.right : cp.right) - hr.left;
+      const right = (rtl ? cp.left : co.left) - hr.left;
+      const gap = right - left;
+      const size = Math.max(220, Math.min(380, gap - 16, hr.height * 0.6));
+      stage.style.setProperty("--mf3d-size", size + "px");
+      stage.style.setProperty("--mf3d-left", (left + Math.max(0, (gap - size) / 2)) + "px");
+      stage.style.setProperty("--mf3d-top", Math.max(callout.offsetTop, 72) + "px");
     } else {
       stage.style.removeProperty("--mf3d-top");
+      stage.style.removeProperty("--mf3d-left");
+      stage.style.removeProperty("--mf3d-size");
     }
   }
   function resize() {
